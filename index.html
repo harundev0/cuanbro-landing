@@ -15,12 +15,14 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#top">Lewati ke konten</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <!-- The C from the CuanBro mark: a ring open to the right, round caps -->
     <symbol id="c-ring" viewBox="0 0 100 100"><path d="M77.58 73.14A36 36 0 1 1 77.58 26.86" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5 3.5 7v10l8.5 4.5 8.5-4.5V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></g></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></g></symbol>
@@ -40,6 +42,13 @@
     <symbol id="os-windows" viewBox="0 0 24 24"><path d="M3.5 5.2 10.5 4.2v7.1h-7zM11.7 4l8.8-1.3v8.6h-8.8zM3.5 12.6h7v7.2l-7-1zM11.7 12.6h8.8v8.7L11.7 20z" fill="currentColor"/></symbol>
     <symbol id="os-mac" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z" fill="currentColor"/></symbol>
     <symbol id="os-linux" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7.5 10 3 2.5-3 2.5M13 15.5h3.5"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></g></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M12 11.5v10M3.5 7 12 11.5 20.5 7"/></g></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 3.5v17M16 3.5v17M3.5 8.5H8M3.5 15.5H8M16 8.5h4.5M16 15.5h4.5"/></g></symbol>
+    <symbol id="i-mask" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16v6a8 8 0 0 1-16 0z"/><path d="M8 10h2M14 10h2M9 15c1.8 1.4 4.2 1.4 6 0"/></g></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M9.5 9.5V20"/></g></symbol>
+    <symbol id="i-slides" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="4" width="17" height="12" rx="1.5"/><path d="M12 16v4M8.5 20h7"/></g></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></g></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
@@ -50,13 +59,20 @@
       <img src="assets/logo-64.png" width="32" height="32" alt="">
       <span>CuanBro</span>
     </a>
-    <nav aria-label="Navigasi utama">
-      <a href="fitur.html">Fitur</a>
+    <nav id="nav-main" aria-label="Navigasi utama">
+      <div class="nav-dd">
+        <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-dd-menu">Fitur<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dd-menu" id="nav-dd-menu">
+          <div class="nav-dd-cols"><div class="nav-dd-col"><p class="nav-dd-group">Aset</p><a class="nav-dd-item" href="fitur-product-sheet.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-box"/></svg></span><span><b>Product Sheet</b><small>Foto produk jadi sheet lengkap</small></span></a><a class="nav-dd-item" href="fitur-karakter.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-user"/></svg></span><span><b>Karakter</b><small>Talent AI yang wajahnya konsisten</small></span></a></div><div class="nav-dd-col"><p class="nav-dd-group">Produksi</p><a class="nav-dd-item" href="fitur-video-ugc.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-clap"/></svg></span><span><b>Video UGC</b><small>Ide, storyboard, sampai klip 9:16</small></span></a><a class="nav-dd-item" href="fitur-motion-control.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-run"/></svg></span><span><b>Motion Control</b><small>Karakter meniru gerakan video tren</small></span></a><a class="nav-dd-item" href="fitur-motion-graphic.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-wand"/></svg></span><span><b>Motion Graphic</b><small>Teks dan efek gerak otomatis</small></span></a><a class="nav-dd-item" href="fitur-video-musik.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-music"/></svg></span><span><b>Video Musik</b><small>Lagu jadi video klip bernyanyi</small></span></a></div><div class="nav-dd-col"><p class="nav-dd-group">Tools</p><a class="nav-dd-item" href="fitur-video-splitter.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-cut"/></svg></span><span><b>Video Splitter</b><small>Video panjang jadi beberapa part</small></span></a><a class="nav-dd-item" href="fitur-video-merger.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><span><b>Video Merger</b><small>Banyak klip jadi satu video</small></span></a><a class="nav-dd-item" href="fitur-jadwal-upload.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><span><b>Jadwal Upload</b><small>Rencana posting banyak akun</small></span></a></div></div>
+          <a class="nav-dd-all" href="fitur.html">Lihat peta semua fitur<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
       <a href="#cara-kerja">Cara kerja</a>
       <a href="#harga">Harga</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-ink btn-sm" href="#download">Download<svg><use href="#arrow"/></svg></a>
+    <button class="nav-burger" type="button" aria-expanded="false" aria-controls="nav-main" aria-label="Menu"><i></i><i></i></button>
   </div>
 </header>
 
@@ -69,10 +85,11 @@
       <h1 class="hero-title" data-words>Konten jualan tiap hari, <br>tanpa syuting.</h1>
       <p class="hero-sub rise">Cukup satu foto produk. CuanBro menyiapkan talent AI, hook, storyboard, sampai video UGC 9:16 yang siap kamu posting. Kamu fokus jualan, kontennya biar CuanBro.</p>
       <div class="hero-actions rise">
-        <a class="btn btn-accent" href="#download"><svg><use href="#play"/></svg>Coba gratis 7 hari</a>
+        <a class="btn btn-accent" href="#download"><svg><use href="#i-down"/></svg>Coba gratis 7 hari</a>
         <a class="btn btn-soft" href="fitur.html">Lihat fitur &amp; demo<svg><use href="#arrow"/></svg></a>
       </div>
       <p class="hero-note rise">Tanpa kartu kredit · Windows, macOS, dan Linux</p>
+      <a class="hero-peek rise" href="#cara-kerja"><img src="assets/ugc-poster.jpg" width="540" height="960" alt="Cuplikan video UGC buatan CuanBro: talent memakai kaos tiga kucing" loading="lazy"><span><svg aria-hidden="true"><use href="#play"/></svg>Lihat video hasilnya</span></a>
     </div>
 
     <div class="stage shutter" aria-label="Tampilan aplikasi CuanBro">
@@ -81,38 +98,46 @@
       <div class="stage-inner">
         <div class="app" data-ui>
           <aside class="app-side">
-            <div class="app-brand"><img src="assets/logo-32.png" width="26" height="26" alt=""><div><b>CuanBro</b><small>Studio konten video</small></div></div>
-            <p class="app-group">Aset</p>
-            <a class="app-link is-on" href="fitur.html#product-sheet"><svg><use href="#i-box"/></svg>Products</a>
-            <a class="app-link" href="fitur.html#karakter"><svg><use href="#i-user"/></svg>Characters</a>
-            <p class="app-group">Produksi</p>
-            <a class="app-link" href="fitur.html#video-ugc"><svg><use href="#i-clap"/></svg>Video UGC</a>
-            <a class="app-link" href="fitur.html#motion-control"><svg><use href="#i-run"/></svg>Motion Control</a>
-            <a class="app-link" href="fitur.html#motion-graphic"><svg><use href="#i-wand"/></svg>Motion Graphic</a>
-            <a class="app-link" href="fitur.html#video-musik"><svg><use href="#i-music"/></svg>Video Musik</a>
+            <div class="app-brand"><img src="assets/logo-32.png" width="26" height="26" alt=""><div><b>CuanBro</b><small>Video content studio</small></div></div>
+            <p class="app-group">Assets</p>
+            <span class="app-link"><svg><use href="#i-user"/></svg>Characters</span>
+            <p class="app-group">Video Builder</p>
+            <span class="app-link is-on"><svg><use href="#i-clap"/></svg>UGC Video</span>
+            <span class="app-link"><svg><use href="#i-run"/></svg>Motion Control</span>
+            <span class="app-link"><svg><use href="#i-music"/></svg>Music Video</span>
+            <span class="app-link"><svg><use href="#i-clap"/></svg>Video Motion</span>
+            <span class="app-link"><svg><use href="#i-phone"/></svg>Clipper Video</span>
+            <span class="app-link"><svg><use href="#i-cube"/></svg>Stickyman 3D Builder</span>
+            <span class="app-link"><svg><use href="#i-film"/></svg>Stickyman Motion</span>
+            <span class="app-link"><svg><use href="#i-mask"/></svg>Drama</span>
+            <p class="app-group">Page Builder</p>
+            <span class="app-link"><svg><use href="#i-layout"/></svg>Page Builder</span>
+            <span class="app-link"><svg><use href="#i-slides"/></svg>Frontend Slides</span>
             <p class="app-group">Tools</p>
-            <a class="app-link" href="fitur.html#video-splitter"><svg><use href="#i-cut"/></svg>Video Splitter</a>
-            <a class="app-link" href="fitur.html#video-merger"><svg><use href="#i-layers"/></svg>Video Merger</a>
-            <a class="app-link" href="fitur.html#jadwal-upload"><svg><use href="#i-cal"/></svg>Jadwal Upload</a>
+            <span class="app-link"><svg><use href="#i-cut"/></svg>Video Splitter</span>
+            <span class="app-link"><svg><use href="#i-layers"/></svg>Video Merger</span>
+            <span class="app-link"><svg><use href="#i-share"/></svg>Accounts &amp; Login</span>
+            <span class="app-link"><svg><use href="#i-cal"/></svg>Upload Schedule</span>
           </aside>
           <div class="app-main">
             <div class="app-head">
-              <span class="app-ico"><svg><use href="#i-box"/></svg></span>
-              <div><b>Products</b><small id="app-count">2 Product Sheet</small></div>
-              <span class="app-new">+ Buat Baru</span>
+              <span class="app-ico"><svg><use href="#i-clap"/></svg></span>
+              <div><b>Video UGC</b><small id="app-count">2 Video UGC</small></div>
+              <span class="app-new">+ Create New</span>
             </div>
-            <label class="app-search"><svg><use href="#i-search"/></svg><input id="app-q" type="search" placeholder="Cari product..." aria-label="Cari product di contoh aplikasi"></label>
+            <div class="app-tabs"><span class="is-on">Projects</span><span>Brand &amp; research</span></div>
+            <label class="app-search"><svg><use href="#i-search"/></svg><input id="app-q" type="search" placeholder="Search Video UGC..." aria-label="Cari Video UGC di contoh aplikasi"></label>
             <div class="app-grid">
-              <article class="app-card" data-name="t shirt putih food">
-                <div class="app-thumb"><img src="assets/sheet-food.jpg" width="1000" height="1491" alt="Product sheet kaos putih Food is all I need"><span class="app-lock"><svg><use href="#i-lock"/></svg>Locked</span></div>
-                <b>t shirt putih Food</b><small>11 Nov 2026</small>
+              <article class="app-card" data-name="kaos tiga kucing">
+                <div class="app-thumb"><span class="app-panel"><img src="assets/frame-1.jpg" alt="Frame video kaos tiga kucing" loading="lazy"><i>Video</i></span><span class="app-panel"><img src="assets/char-rina.jpg" alt="Karakter Rina" loading="lazy"><i>Character</i></span><span class="app-panel"><img src="assets/sheet-kucing.jpg" alt="Product sheet kaos tiga kucing" loading="lazy"><i>Product</i></span><span class="app-badge">Storyboard ready</span></div>
+                <b>Kaos tiga kucing</b><small>Storyboard · 10 sec</small><small>11 Nov 2026</small>
               </article>
-              <article class="app-card" data-name="t shirt putih kucing">
-                <div class="app-thumb"><img src="assets/sheet-kucing.jpg" width="1000" height="1491" alt="DNA product sheet kaos putih tiga kucing"><span class="app-lock"><svg><use href="#i-lock"/></svg>Locked</span></div>
-                <b>t shirt putih kucing</b><small>11 Nov 2026</small>
+              <article class="app-card" data-name="kaos food is all i need">
+                <div class="app-thumb"><span class="app-panel"><span class="app-ph"><svg><use href="#i-clap"/></svg>Frame</span><i>Video</i></span><span class="app-panel"><img src="assets/char-ujang.jpg" alt="Karakter Ujang Kalem" loading="lazy"><i>Character</i></span><span class="app-panel"><img src="assets/sheet-food.jpg" alt="Product sheet kaos Food is all I need" loading="lazy"><i>Product</i></span><span class="app-badge">Plan ready</span></div>
+                <b>Kaos Food is all I need</b><small>Storyboard · 10 sec</small><small>11 Nov 2026</small>
               </article>
             </div>
-            <p class="app-empty" hidden>Tidak ada product dengan nama itu.</p>
+            <p class="app-empty" hidden>Tidak ada Video UGC dengan nama itu.</p>
           </div>
         </div>
       </div>
@@ -134,24 +159,29 @@
       <p class="rise">Algoritma minta posting tiap hari, sementara kamu masih harus urus stok, chat, dan pengiriman. Ini yang biasanya bikin konten berhenti di tengah jalan.</p>
     </div>
     <div class="versus rise">
-      <div class="vs-col vs-old">
-        <p class="vs-title">Cara lama</p>
-        <ul>
-          <li><span>Sewa talent dan tempat untuk tiap produk</span></li>
-          <li><span>Mikir hook dan naskah sendiri tiap malam</span></li>
-          <li><span>Syuting, edit, dan potong berjam-jam</span></li>
-          <li><span>Upload satu-satu, jadwal sering kelewat</span></li>
-        </ul>
-      </div>
-      <div class="vs-col vs-new">
-        <p class="vs-title"><img src="assets/logo-32.png" width="22" height="22" alt="">Dengan CuanBro</p>
-        <ul>
-          <li><svg><use href="#i-check"/></svg><span>Talent AI yang wajahnya konsisten di semua video</span></li>
-          <li><svg><use href="#i-check"/></svg><span>Enam ide hook siap pakai untuk tiap produk</span></li>
-          <li><svg><use href="#i-check"/></svg><span>Storyboard langsung jadi klip 9:16</span></li>
-          <li><svg><use href="#i-check"/></svg><span>Jadwal upload dengan target per hari tiap akun</span></li>
-        </ul>
-      </div>
+      <div class="vs-head" aria-hidden="true"><p>Cara lama</p><p><img src="assets/logo-32.png" width="22" height="22" alt="">Dengan CuanBro</p></div>
+      <ol class="vs-rows">
+        <li class="vs-row" style="--i:0">
+          <p class="vs-o"><span class="sr">Cara lama: </span>Sewa talent dan tempat untuk tiap produk<small>Biaya keluar tiap syuting</small></p>
+          <span class="vs-topic"><svg aria-hidden="true"><use href="#i-user"/></svg>Talent</span>
+          <p class="vs-n"><span class="sr">Dengan CuanBro: </span>Talent AI yang wajahnya konsisten di semua video<small><svg aria-hidden="true"><use href="#i-check"/></svg>Buat sekali, pakai terus</small></p>
+        </li>
+        <li class="vs-row" style="--i:1">
+          <p class="vs-o"><span class="sr">Cara lama: </span>Mikir hook dan naskah sendiri tiap malam<small>Ide cepat habis</small></p>
+          <span class="vs-topic"><svg aria-hidden="true"><use href="#i-wand"/></svg>Ide</span>
+          <p class="vs-n"><span class="sr">Dengan CuanBro: </span>Enam ide hook siap pakai untuk tiap produk<small><svg aria-hidden="true"><use href="#i-check"/></svg>Tinggal pilih</small></p>
+        </li>
+        <li class="vs-row" style="--i:2">
+          <p class="vs-o"><span class="sr">Cara lama: </span>Syuting, edit, dan potong berjam-jam<small>Waktu habis di editing</small></p>
+          <span class="vs-topic"><svg aria-hidden="true"><use href="#i-clap"/></svg>Produksi</span>
+          <p class="vs-n"><span class="sr">Dengan CuanBro: </span>Storyboard langsung jadi klip 9:16<small><svg aria-hidden="true"><use href="#i-check"/></svg>Siap diposting</small></p>
+        </li>
+        <li class="vs-row" style="--i:3">
+          <p class="vs-o"><span class="sr">Cara lama: </span>Upload satu-satu, jadwal sering kelewat<small>Akun jadi sepi</small></p>
+          <span class="vs-topic"><svg aria-hidden="true"><use href="#i-cal"/></svg>Upload</span>
+          <p class="vs-n"><span class="sr">Dengan CuanBro: </span>Jadwal upload dengan target per hari tiap akun<small><svg aria-hidden="true"><use href="#i-check"/></svg>Tiap akun tetap aktif</small></p>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
@@ -228,7 +258,7 @@
         <p>Sembilan menu, langkahnya diputar satu per satu, lengkap dengan contoh hasilnya.</p>
         <a class="btn btn-cyan" href="fitur.html">Buka panduan fitur<svg><use href="#arrow"/></svg></a>
       </div>
-      <ul class="fitur-more-menu" aria-label="Langsung ke fitur"><li><a href="fitur.html#product-sheet"><svg aria-hidden="true"><use href="#i-box"/></svg>Product Sheet</a></li><li><a href="fitur.html#karakter"><svg aria-hidden="true"><use href="#i-user"/></svg>Karakter</a></li><li><a href="fitur.html#video-ugc"><svg aria-hidden="true"><use href="#i-clap"/></svg>Video UGC</a></li><li><a href="fitur.html#motion-control"><svg aria-hidden="true"><use href="#i-run"/></svg>Motion Control</a></li><li><a href="fitur.html#motion-graphic"><svg aria-hidden="true"><use href="#i-wand"/></svg>Motion Graphic</a></li><li><a href="fitur.html#video-musik"><svg aria-hidden="true"><use href="#i-music"/></svg>Video Musik</a></li><li><a href="fitur.html#video-splitter"><svg aria-hidden="true"><use href="#i-cut"/></svg>Video Splitter</a></li><li><a href="fitur.html#video-merger"><svg aria-hidden="true"><use href="#i-layers"/></svg>Video Merger</a></li><li><a href="fitur.html#jadwal-upload"><svg aria-hidden="true"><use href="#i-cal"/></svg>Jadwal Upload</a></li></ul>
+      <ul class="fitur-more-menu" aria-label="Langsung ke fitur"><li><a href="fitur-product-sheet.html"><svg aria-hidden="true"><use href="#i-box"/></svg>Product Sheet</a></li><li><a href="fitur-karakter.html"><svg aria-hidden="true"><use href="#i-user"/></svg>Karakter</a></li><li><a href="fitur-video-ugc.html"><svg aria-hidden="true"><use href="#i-clap"/></svg>Video UGC</a></li><li><a href="fitur-motion-control.html"><svg aria-hidden="true"><use href="#i-run"/></svg>Motion Control</a></li><li><a href="fitur-motion-graphic.html"><svg aria-hidden="true"><use href="#i-wand"/></svg>Motion Graphic</a></li><li><a href="fitur-video-musik.html"><svg aria-hidden="true"><use href="#i-music"/></svg>Video Musik</a></li><li><a href="fitur-video-splitter.html"><svg aria-hidden="true"><use href="#i-cut"/></svg>Video Splitter</a></li><li><a href="fitur-video-merger.html"><svg aria-hidden="true"><use href="#i-layers"/></svg>Video Merger</a></li><li><a href="fitur-jadwal-upload.html"><svg aria-hidden="true"><use href="#i-cal"/></svg>Jadwal Upload</a></li></ul>
     </div>
   </div>
 </section>
@@ -244,7 +274,7 @@
           <button class="lock-switch" id="lock-switch" role="switch" aria-checked="true" aria-labelledby="lock-name">
             <span class="lock-thumb"><svg class="ic-lock"><use href="#i-lock"/></svg><svg class="ic-open"><use href="#i-open"/></svg></span>
           </button>
-          <div><b id="lock-name">DNA Product Lock</b><span id="lock-value">Locked</span></div>
+          <div><b id="lock-name">DNA Product Lock</b><span id="lock-value">Terkunci. Coba matikan.</span></div>
         </div>
       </div>
       <div class="lock-frames">
@@ -252,6 +282,7 @@
         <img src="assets/frame-4.jpg" width="480" height="853" alt="Scene 2: talent berjalan, print kucing terlihat" loading="lazy">
         <img src="assets/frame-7.jpg" width="480" height="853" alt="Scene 3: close up print kaos" loading="lazy">
         <img src="assets/frame-10.jpg" width="480" height="853" alt="Scene 4: talent tersenyum memakai kaos yang sama" loading="lazy">
+        <p class="lock-ill">Ilustrasi pergeseran warna tanpa lock.</p>
       </div>
     </div>
   </div>
@@ -264,10 +295,18 @@
       <h2 id="how-title" class="rise">Dari foto ke feed dalam satu alur.</h2>
       <p class="rise">Ini video asli buatan CuanBro dari satu foto kaos. Pilih scene untuk melihat bagian storyboard yang jadi video.</p>
     </div>
+    <ol class="flow rise" aria-label="Alur kerja CuanBro, dari foto sampai jadwal upload">
+      <li class="flow-step is-photo"><img src="assets/foto-produk.jpg" alt="Foto produk kaos tiga kucing" loading="lazy"><b>Foto produk</b><span>Satu foto dari HP</span></li>
+      <li class="flow-step is-sheet"><img src="assets/sheet-kucing.jpg" alt="Product sheet kaos tiga kucing" loading="lazy"><b>Product sheet</b><span>Semua sisi produk</span></li>
+      <li class="flow-step is-face"><img src="assets/char-rina.jpg" alt="Karakter Rina" loading="lazy"><b>Karakter</b><span>Talent yang sama terus</span></li>
+      <li class="flow-step is-board"><img src="assets/storyboard.jpg" alt="Storyboard empat scene" loading="lazy"><b>Hook dan storyboard</b><span>Scene per 2,5 detik</span></li>
+      <li class="flow-step "><img src="assets/frame-4.jpg" alt="Frame video 9:16" loading="lazy"><b>Video 9:16</b><span>Klip siap posting</span></li>
+      <li class="flow-step"><div class="flow-cal" data-ui aria-hidden="true"><p class="flow-cal-top"><small>Hari ini</small><strong>3/3<em>naik</em></strong></p><ul class="flow-cal-slots"><li><i><svg><use href="#i-check"/></svg></i><em>TikTok</em><time>09.00</time></li><li><i><svg><use href="#i-check"/></svg></i><em>IG</em><time>12.00</time></li><li><i><svg><use href="#i-check"/></svg></i><em>Shopee</em><time>19.00</time></li></ul><ol class="flow-cal-week"><li class="done">S</li><li class="done">S</li><li class="done">R</li><li class="now">K</li><li>J</li><li>S</li><li>M</li></ol></div><b>Jadwal upload</b><span>Target per hari tiap akun</span></li>
+    </ol>
     <div class="reel rise" id="reel">
       <svg class="reel-c" aria-hidden="true"><use href="#c-ring"/></svg>
       <div class="reel-video">
-        <video id="reel-v" src="assets/ugc.mp4" poster="assets/ugc-poster.jpg" width="540" height="960" muted loop playsinline preload="metadata" aria-label="Video UGC 10 detik buatan CuanBro: kaos putih tiga kucing"></video>
+        <video id="reel-v" src="assets/ugc.mp4" poster="assets/ugc-poster.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="Video UGC 10 detik buatan CuanBro: kaos putih tiga kucing"></video>
         <div class="reel-segs" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
         <p class="reel-cap" id="reel-cap">Males banget mikir outfit nongkrong,</p>
         <button class="reel-play" id="reel-play" type="button" aria-label="Putar video">
@@ -278,7 +317,7 @@
       </div>
       <div class="reel-body">
         <h3>Satu klip, empat scene.</h3>
-        <p>Video asli 10 detik buatan CuanBro, persis dari storyboard-nya. Pilih scene untuk melompat ke sana.</p>
+        <p>Sepuluh detik, persis mengikuti storyboard-nya.</p>
         <ol class="scenes">
           <li><button class="scene is-on" type="button" data-t="0" data-cap="Males banget mikir outfit nongkrong,">
             <img src="assets/frame-1.jpg" width="480" height="853" alt="" loading="lazy">
@@ -309,10 +348,41 @@
       <h2 id="who-title" class="rise">Dibuat untuk yang hidup dari jualan online.</h2>
       <p class="rise">Satu aplikasi yang menyesuaikan dengan cara kamu berjualan.</p>
     </div>
-    <div class="who">
-      <article class="who-card rise"><h3 class="who-name">Affiliator</h3><p>Puluhan link produk, satu wajah konten yang konsisten. Bikin video untuk tiap produk cukup dari fotonya.</p></article>
-      <article class="who-card rise"><h3 class="who-name">Seller &amp; UMKM</h3><p>Ubah katalog produk jadi video yang siap tayang di toko online dan media sosial, tanpa sewa studio.</p></article>
-      <article class="who-card rise"><h3 class="who-name">Admin konten</h3><p>Pegang banyak akun sekaligus. Atur target upload per hari tiap akun dari satu layar.</p></article>
+    <div class="persona rise" data-persona>
+      <div class="persona-tabs" role="tablist" aria-label="Pilih cara kamu berjualan">
+        <button class="persona-tab" role="tab" id="pt-aff" aria-controls="pp-aff" aria-selected="true"><b>Affiliator</b><span>Puluhan link, satu wajah</span></button>
+        <button class="persona-tab" role="tab" id="pt-sel" aria-controls="pp-sel" aria-selected="false" tabindex="-1"><b>Seller &amp; UMKM</b><span>Katalog jadi video</span></button>
+        <button class="persona-tab" role="tab" id="pt-adm" aria-controls="pp-adm" aria-selected="false" tabindex="-1"><b>Admin konten</b><span>Banyak akun, satu layar</span></button>
+      </div>
+      <div class="persona-panels">
+        <div class="persona-panel" role="tabpanel" id="pp-aff" aria-labelledby="pt-aff">
+          <div class="pp-copy"><h3>Penonton mengenali wajah tokomu, bukan cuma produknya.</h3><p>Pakai Rina di tiap video untuk link mana pun. Cukup foto produknya, wajah dan gayanya tetap sama.</p></div>
+          <div class="pp-visual pv-aff" aria-hidden="true">
+            <img src="assets/frame-1.jpg" alt="" loading="lazy"><img src="assets/frame-4.jpg" alt="" loading="lazy"><img src="assets/frame-10.jpg" alt="" loading="lazy">
+            <span class="pv-chip"><img src="assets/rina-face.jpg" width="96" height="96" alt="" loading="lazy">Rina, di setiap video</span>
+          </div>
+        </div>
+        <div class="persona-panel" role="tabpanel" id="pp-sel" aria-labelledby="pt-sel">
+          <div class="pp-copy"><h3>Foto katalog yang sudah ada langsung jadi video.</h3><p>Tiap produk dapat product sheet sendiri, lalu jadi klip 9:16 untuk toko online dan media sosial. Tanpa sewa studio.</p></div>
+          <div class="pp-visual pv-sel" aria-hidden="true">
+            <div class="pv-sheets"><img src="assets/sheet-food.jpg" alt="" loading="lazy"><img src="assets/sheet-kucing.jpg" alt="" loading="lazy"></div>
+            <svg class="pv-arrow"><use href="#arrow"/></svg>
+            <img class="pv-phone" src="assets/frame-7.jpg" alt="" loading="lazy">
+          </div>
+        </div>
+        <div class="persona-panel" role="tabpanel" id="pp-adm" aria-labelledby="pt-adm">
+          <div class="pp-copy"><h3>Semua akun, semua target, di satu jadwal.</h3><p>Atur berapa video yang naik per hari di tiap akun, lalu lihat mana yang sudah dan mana yang belum.</p></div>
+          <div class="pp-visual pv-adm" aria-hidden="true">
+            <div class="pv-sched" data-ui>
+              <p class="pv-sched-head"><b>Upload Schedule</b><span>Hari ini</span></p>
+              <div class="pv-row"><b>Toko kaos</b><small>TikTok</small><span class="pv-bar"><i style="--v:1"></i></span><em>3/3</em></div>
+              <div class="pv-row"><b>Toko kaos</b><small>Instagram</small><span class="pv-bar"><i style="--v:.67"></i></span><em>2/3</em></div>
+              <div class="pv-row"><b>Akun affiliate</b><small>TikTok</small><span class="pv-bar"><i style="--v:.4"></i></span><em>2/5</em></div>
+              <div class="pv-row"><b>Akun affiliate</b><small>Shopee</small><span class="pv-bar"><i style="--v:0"></i></span><em>0/2</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -347,9 +417,9 @@
           <li><svg><use href="#i-check"/></svg>Satu lisensi untuk satu PC</li>
         </ul>
         <form class="calc" onsubmit="return false">
-          <p>Komisimu <label class="calc-in">Rp<input id="komisi" type="text" inputmode="numeric" value="5.000" aria-label="Komisi per penjualan dalam rupiah"></label> per penjualan? Lisensi lunas setelah <output id="lunas" for="komisi">10 penjualan</output>.</p>
+          <p>Komisimu <label class="calc-in">Rp<input id="komisi" type="text" inputmode="numeric" maxlength="11" value="5.000" aria-label="Komisi per penjualan dalam rupiah"></label> per penjualan? Lisensi lunas setelah <output id="lunas" for="komisi">10 penjualan</output>.</p>
         </form>
-        <a class="btn btn-cyan btn-block" href="#download"><svg><use href="#play"/></svg>Mulai coba gratis</a>
+        <a class="btn btn-cyan btn-block" href="#download"><svg><use href="#i-down"/></svg>Mulai coba gratis</a>
       </article>
     </div>
   </div>
@@ -410,7 +480,7 @@
             <li role="option" id="opt-linux" data-value="linux" aria-selected="false"><span class="os-opt-ico"><svg aria-hidden="true"><use href="#os-linux"/></svg></span><span class="os-opt-text"><b>Linux</b><small>Paket .deb · Ubuntu, Debian</small></span><svg class="os-check" aria-hidden="true"><use href="#i-check"/></svg></li>
           </ul>
         </div>
-        <button class="btn btn-cyan" type="submit"><svg><use href="#play"/></svg>Download</button>
+        <button class="btn btn-cyan" type="submit" id="dl-btn"><svg aria-hidden="true"><use href="#i-down"/></svg><span id="dl-label">Download</span></button>
       </form>
       <p class="cta-note" id="cta-note">Kamu akan mengunduh installer .exe untuk Windows.</p>
     </div>
@@ -438,6 +508,7 @@
   </div>
 </footer>
 
+<script src="nav.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

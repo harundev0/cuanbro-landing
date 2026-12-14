@@ -25,44 +25,6 @@ const onScrollNav = () => nav.classList.toggle('is-scrolled', scrollY > 8);
 addEventListener('scroll', onScrollNav, { passive: true });
 onScrollNav();
 
-// Jump bar: mark the chapter being read and keep its chip in view without moving the page.
-const bar = document.querySelector('.fp-bar-in');
-const chips = [...bar.querySelectorAll('.fp-chip')];
-const chipFor = new Map(chips.map((a) => [a.hash.slice(1), a]));
-// Side rail (wide screens): same job, plus a "03 / 09" counter.
-const rail = document.querySelector('.fp-rail');
-const railLinks = [...rail.querySelectorAll('a')];
-const railCount = rail.querySelector('.fp-rail-count b');
-const feats = [...document.querySelectorAll('.feat')];
-const spy = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    if (!e.isIntersecting) continue;
-    const id = e.target.id;
-    const a = chipFor.get(id);
-    chips.forEach((c) => c.removeAttribute('aria-current'));
-    a.setAttribute('aria-current', 'true');
-    if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
-    railLinks.forEach((l) => (l.hash === `#${id}` ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
-    railCount.textContent = String(feats.indexOf(e.target) + 1).padStart(2, '0');
-  }
-}, { rootMargin: '-40% 0px -55% 0px' });
-feats.forEach((s) => spy.observe(s));
-// The rail shows only while the chapters fill the screen, not over the hero, the closing banner or the footer.
-let railTick = 0;
-const placeRail = () => {
-  railTick = 0;
-  const first = feats[0].getBoundingClientRect();
-  const last = feats[feats.length - 1].getBoundingClientRect();
-  rail.classList.toggle('is-on', first.top < innerHeight * 0.5 && last.bottom > innerHeight * 0.6);
-  // colours follow the chapter actually behind the middle of the rail, so it stays legible across a light/navy edge
-  const r = rail.getBoundingClientRect();
-  const y = r.top + r.height / 2;
-  const under = feats.find((f) => { const b = f.getBoundingClientRect(); return b.top <= y && b.bottom > y; });
-  if (under) rail.dataset.tone = under.dataset.tone;
-};
-addEventListener('scroll', () => { if (!railTick) railTick = requestAnimationFrame(placeRail); }, { passive: true });
-placeRail();
-
 // Walkthrough: each step plays for a few seconds while the chapter is on screen, the screen follows.
 // A click or arrow key takes over and stops the auto-play for that chapter.
 document.querySelectorAll('[data-walk]').forEach((walk) => {
