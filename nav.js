@@ -1,5 +1,19 @@
-// Fitur dropdown in the top nav (disclosure pattern): tap/click toggles, Esc, Tab-out and outside clicks close.
 document.documentElement.classList.add('js');
+
+// Theme toggle: the <head> script already applied the saved or system theme; this flips and saves it.
+const themeBtn = document.querySelector('.theme-btn');
+if (themeBtn) {
+  const root = document.documentElement;
+  const sync = () => themeBtn.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  sync();
+  themeBtn.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* private mode: theme just won't persist */ }
+    sync();
+  });
+}
+
+// Fitur dropdown in the top nav (disclosure pattern): tap/click toggles, Esc, Tab-out and outside clicks close.
 document.querySelectorAll('.nav-dd').forEach((dd) => {
   const btn = dd.querySelector('.nav-dd-btn');
   const links = [...dd.querySelectorAll('.nav-dd-menu a')];

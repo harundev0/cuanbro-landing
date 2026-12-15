@@ -47,7 +47,7 @@ onScrollNav();
 
 // Hero fragment: the search filters the product cards, like in the app.
 const q = document.getElementById('app-q');
-const cards = [...document.querySelectorAll('.app-card')];
+const cards = [...document.querySelectorAll('#ap-ugc .app-card')];
 q.addEventListener('input', () => {
   const term = q.value.trim().toLowerCase();
   let shown = 0;
@@ -55,6 +55,85 @@ q.addEventListener('input', () => {
   document.getElementById('app-count').textContent = `${shown} Video UGC`;
   document.querySelector('.app-empty').hidden = shown > 0;
 });
+
+// Hero app mock: each sidebar menu opens its own page, like in the app.
+const appLinks = [...document.querySelectorAll('button.app-link')];
+appLinks.forEach((btn) => btn.addEventListener('click', () => {
+  appLinks.forEach((l) => {
+    const on = l === btn;
+    l.classList.toggle('is-on', on);
+    if (on) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current');
+    document.getElementById(l.getAttribute('aria-controls')).hidden = !on;
+  });
+  btn.closest('.app').classList.add('was-used');
+}));
+
+// Showcase: each menu tab puts its demo on the stage, or a placeholder when it has no data-src yet.
+// The clip plays only while the stage is on screen, and never for reduced motion (then it gets controls).
+const stage = document.getElementById('show-stage');
+const showTabs = [...document.querySelectorAll('.show-tab')];
+const phone = stage.querySelector('.show-phone');
+const showV = phone.querySelector('video');
+const showPh = phone.querySelector('.show-ph');
+const showCap = stage.querySelector('.show-cap');
+let stageSeen = false;
+if (reduce) showV.controls = true;
+const stickers = [...stage.querySelectorAll('.show-stick > span')];
+const showIn = () => { phone.classList.remove('is-out'); stage.classList.remove('is-swap'); if (stageSeen && !reduce && !showV.hidden) showV.play().catch(() => {}); };
+const showSelect = (tab) => {
+  if (tab.getAttribute('aria-selected') === 'true') return;
+  showTabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+  });
+  stage.setAttribute('aria-labelledby', tab.id);
+  const d = tab.dataset;
+  // the stage takes the menu's colours; stickers name what this menu delivers
+  stage.style.setProperty('--tint', tab.style.getPropertyValue('--tint'));
+  stage.style.setProperty('--tone', tab.style.getPropertyValue('--tone'));
+  stage.classList.add('is-swap');
+  showCap.querySelector('b').textContent = d.title || d.sub;
+  showCap.querySelector('small').textContent = d.meta || `${d.name} · contoh menyusul`;
+  const link = showCap.querySelector('a');
+  link.href = d.href;
+  link.firstChild.textContent = d.src ? 'Cara membuatnya' : 'Lihat fiturnya';
+  phone.classList.add('is-out');
+  setTimeout(() => {
+    showV.pause();
+    d.chips.split('|').forEach((c, i) => { stickers[i].textContent = c; });
+    showV.hidden = !d.src;
+    showPh.hidden = !!d.src;
+    if (d.src) {
+      showV.setAttribute('aria-label', `Contoh hasil ${d.name}: ${d.title}`);
+      showV.addEventListener('loadeddata', showIn, { once: true });
+      showV.addEventListener('error', showIn, { once: true }); // never leave the phone blurred out
+      showV.src = d.src;
+    } else {
+      showPh.querySelector('use').setAttribute('href', `#${d.ico}`);
+      showPh.querySelector('b').textContent = d.name;
+      showPh.querySelector('small').textContent = d.sub;
+      showV.removeAttribute('src');
+      showV.load();
+      showIn();
+    }
+  }, reduce ? 0 : 150);
+};
+showTabs.forEach((t) => t.addEventListener('click', () => showSelect(t)));
+stage.previousElementSibling.querySelector('[role="tablist"]').addEventListener('keydown', (e) => {
+  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  const i = showTabs.indexOf(document.activeElement);
+  const next = showTabs[(i + step + showTabs.length) % showTabs.length];
+  next.focus();
+  next.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  showSelect(next);
+});
+new IntersectionObserver(([e]) => {
+  stageSeen = e.isIntersecting;
+  if (stageSeen && !reduce && !showV.hidden) showV.play().catch(() => {}); else showV.pause();
+}, { threshold: 0.4 }).observe(stage);
 
 // DNA Product Lock switch.
 const lock = document.getElementById('lock');

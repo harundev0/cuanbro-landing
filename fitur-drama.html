@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drama — Fitur CuanBro</title>
+<meta name="description" content="Ubah ide cerita jadi drama live-action AI: drama pendek atau serial berepisode.">
+<meta property="og:title" content="Drama — Fitur CuanBro">
+<meta property="og:description" content="Ubah ide cerita jadi drama live-action AI: drama pendek atau serial berepisode.">
+<meta property="og:image" content="assets/ugc-poster.jpg">
+<link rel="icon" href="assets/logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>/* theme before first paint: saved choice, else the system setting */try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="fp fd">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="c-ring" viewBox="0 0 100 100"><path d="M77.58 73.14A36 36 0 1 1 77.58 26.86" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5 3.5 7v10l8.5 4.5 8.5-4.5V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></g></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></g></symbol>
+    <symbol id="i-clap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="m3 9 1.5-5 16 3.5L21 9M8 5l1.5 4.5M14 6.5l1.5 2.5"/></g></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 10h14M12 8v6l-4 7M12 14l4 7"/></g></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m4 20 11-11M14 4l1 2M19 9l2 1M18 4l-1 2M20 5l-2 1"/></g></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></g></symbol>
+    <symbol id="i-cut" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 19M8.5 16.5 20 5"/></g></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></g></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M12 11.5v10M3.5 7 12 11.5 20.5 7"/></g></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 3.5v17M16 3.5v17M3.5 8.5H8M3.5 15.5H8M16 8.5h4.5M16 15.5h4.5"/></g></symbol>
+    <symbol id="i-mask" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16v6a8 8 0 0 1-16 0z"/><path d="M8 10h2M14 10h2M9 15c1.8 1.4 4.2 1.4 6 0"/></g></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M9.5 9.5V20"/></g></symbol>
+    <symbol id="i-slides" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="4" width="17" height="12" rx="1.5"/><path d="M12 16v4M8.5 20h7"/></g></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></g></symbol>
+
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="container nav-in">
+    <a class="brand" href="index.html" aria-label="CuanBro, ke beranda">
+      <img src="assets/logo-64.png" width="32" height="32" alt="">
+      <span>CuanBro</span>
+    </a>
+    <nav id="nav-main" aria-label="Navigasi utama">
+      <div class="nav-dd">
+        <button class="nav-dd-btn is-current" type="button" aria-expanded="false" aria-controls="nav-dd-menu">Fitur<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dd-menu" id="nav-dd-menu">
+          <div class="nav-dd-cols"><div class="nav-dd-col nav-dd-aset"><p class="nav-dd-group">Aset</p><a class="nav-dd-item" href="fitur-karakter.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-user"/></svg></span><span><b>Karakter</b><small>Talent AI yang wajahnya konsisten</small></span></a></div><div class="nav-dd-col nav-dd-video"><p class="nav-dd-group">Pembuat Video</p><a class="nav-dd-item" href="fitur-video-ugc.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-clap"/></svg></span><span><b>Video UGC</b><small>Ide, storyboard, sampai klip 9:16</small></span></a><a class="nav-dd-item" href="fitur-motion-control.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-run"/></svg></span><span><b>Motion Control</b><small>Karakter meniru gerakan video tren</small></span></a><a class="nav-dd-item" href="fitur-video-musik.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-music"/></svg></span><span><b>Video Musik</b><small>Lagu jadi video klip bernyanyi</small></span></a><a class="nav-dd-item" href="fitur-video-motion.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-wand"/></svg></span><span><b>Video Motion</b><small>Film pendek yang digambar lewat kode</small></span></a><a class="nav-dd-item" href="fitur-video-clipper.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span><b>Video Clipper</b><small>Link video jadi beberapa klip pendek</small></span></a><a class="nav-dd-item" href="fitur-stickyman-3d.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-cube"/></svg></span><span><b>Stickyman 3D Builder</b><small>Cerita jadi video komik animasi</small></span></a><a class="nav-dd-item" href="fitur-stickyman-motion.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-film"/></svg></span><span><b>Stickyman Motion</b><small>Ide jadi video stickyman atau serial</small></span></a><a class="nav-dd-item" href="fitur-drama.html" aria-current="page"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-mask"/></svg></span><span><b>Drama</b><small>Drama live-action AI berepisode</small></span></a></div><div class="nav-dd-col nav-dd-halaman"><p class="nav-dd-group">Pembuat Halaman</p><a class="nav-dd-item" href="fitur-pembuat-halaman.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-layout"/></svg></span><span><b>Pembuat Halaman</b><small>Bikin dan edit landing page</small></span></a><a class="nav-dd-item" href="fitur-slide-frontend.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-slides"/></svg></span><span><b>Slide Frontend</b><small>Deck presentasi berbasis HTML</small></span></a></div><div class="nav-dd-col nav-dd-alat"><p class="nav-dd-group">Alat</p><a class="nav-dd-item" href="fitur-video-splitter.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-cut"/></svg></span><span><b>Video Splitter</b><small>Video panjang jadi beberapa part</small></span></a><a class="nav-dd-item" href="fitur-video-merger.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><span><b>Video Merger</b><small>Banyak klip jadi satu video</small></span></a><a class="nav-dd-item" href="fitur-akun-login.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-share"/></svg></span><span><b>Akun &amp; Login</b><small>Akun sosmed dan akun AI</small></span></a><a class="nav-dd-item" href="fitur-jadwal-upload.html"><span class="nav-dd-ic"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><span><b>Jadwal Unggah</b><small>Rencana posting banyak akun</small></span></a></div></div>
+          <a class="nav-dd-all" href="fitur.html">Lihat peta semua fitur<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <a href="index.html#cara-kerja">Cara kerja</a>
+      <a href="index.html#harga">Harga</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <button class="theme-btn" type="button" aria-label="Mode gelap" aria-pressed="false"><svg class="ic-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    <a class="btn btn-ink btn-sm" href="index.html#download">Download<svg><use href="#arrow"/></svg></a>
+    <button class="nav-burger" type="button" aria-expanded="false" aria-controls="nav-main" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+
+<article class="feat" id="drama" data-tone="light" aria-labelledby="t-drama">
+  <div class="container">
+    <nav class="fd-crumb" aria-label="Lokasi halaman"><ol><li><a href="fitur.html">Fitur</a></li><li>Pembuat Video</li><li aria-current="page">Drama</li></ol><span class="fd-count">09 / 15</span></nav>
+    <div class="feat-head">
+      <h1 class="feat-name rise" id="t-drama">Drama</h1>
+      <div class="feat-intro rise">
+        <p class="feat-lead">Ubah ide cerita jadi drama live-action AI: drama pendek atau serial berepisode.</p>
+        <dl class="feat-io">
+          <div><dt>Kamu siapkan</dt><dd>Ide cerita, karakter yang main, dan formatnya: drama pendek atau serial.</dd></div>
+          <div><dt>Kamu dapat</dt><dd>Drama live-action AI lengkap dengan naskah dan shot list, per episode.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <h3 class="sr">Cara pakai Drama</h3>
+      <div class="walk rise" data-walk>
+        <div class="walk-steps" role="tablist" aria-label="Langkah Drama">
+          <button class="step" type="button" role="tab" id="drama-s1" aria-controls="drama-p1" aria-selected="true">
+            <span class="step-n">1</span><b class="step-t">Ide</b><span class="step-bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="step" type="button" role="tab" id="drama-s2" aria-controls="drama-p2" aria-selected="false" tabindex="-1">
+            <span class="step-n">2</span><b class="step-t">Pemeran</b><span class="step-bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="step" type="button" role="tab" id="drama-s3" aria-controls="drama-p3" aria-selected="false" tabindex="-1">
+            <span class="step-n">3</span><b class="step-t">Naskah</b><span class="step-bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="step" type="button" role="tab" id="drama-s4" aria-controls="drama-p4" aria-selected="false" tabindex="-1">
+            <span class="step-n">4</span><b class="step-t">Shot list</b><span class="step-bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button class="step" type="button" role="tab" id="drama-s5" aria-controls="drama-p5" aria-selected="false" tabindex="-1">
+            <span class="step-n">5</span><b class="step-t">Hasil</b><span class="step-bar" aria-hidden="true"><i></i></span>
+          </button>
+        </div>
+        <div class="walk-screen">
+          <div class="panel is-on" role="tabpanel" id="drama-p1" aria-labelledby="drama-s1">
+            <div class="screen-bar"><img src="assets/logo-32.png" width="18" height="18" alt=""><span>Drama</span><span class="crumb">Ide</span></div>
+            <div class="ph-shot" data-src="assets/fitur/drama-1.jpg" data-alt="Tampilan aplikasi CuanBro, Drama: langkah Ide">
+              <svg class="ph-ring" aria-hidden="true"><use href="#c-ring"/></svg>
+              <span class="ph-ico"><svg aria-hidden="true"><use href="#i-mask"/></svg></span>
+              <b>Ide</b>
+              <span>Screenshot langkah ini menyusul</span>
+            </div>
+            <div class="panel-cap"><span class="step-n">1</span><p><b>Ide.</b> Tulis ide ceritanya, misalnya kisah cinta di toko kaos.</p></div>
+          </div>
+          <div class="panel" role="tabpanel" id="drama-p2" aria-labelledby="drama-s2">
+            <div class="screen-bar"><img src="assets/logo-32.png" width="18" height="18" alt=""><span>Drama</span><span class="crumb">Pemeran</span></div>
+            <div class="ph-shot" data-src="assets/fitur/drama-2.jpg" data-alt="Tampilan aplikasi CuanBro, Drama: langkah Pemeran">
+              <svg class="ph-ring" aria-hidden="true"><use href="#c-ring"/></svg>
+              <span class="ph-ico"><svg aria-hidden="true"><use href="#i-mask"/></svg></span>
+              <b>Pemeran</b>
+              <span>Screenshot langkah ini menyusul</span>
+            </div>
+            <div class="panel-cap"><span class="step-n">2</span><p><b>Pemeran.</b> Pilih karakter dari menu Karakter supaya wajahnya sama di semua adegan.</p></div>
+          </div>
+          <div class="panel" role="tabpanel" id="drama-p3" aria-labelledby="drama-s3">
+            <div class="screen-bar"><img src="assets/logo-32.png" width="18" height="18" alt=""><span>Drama</span><span class="crumb">Naskah</span></div>
+            <div class="ph-shot" data-src="assets/fitur/drama-3.jpg" data-alt="Tampilan aplikasi CuanBro, Drama: langkah Naskah">
+              <svg class="ph-ring" aria-hidden="true"><use href="#c-ring"/></svg>
+              <span class="ph-ico"><svg aria-hidden="true"><use href="#i-mask"/></svg></span>
+              <b>Naskah</b>
+              <span>Screenshot langkah ini menyusul</span>
+            </div>
+            <div class="panel-cap"><span class="step-n">3</span><p><b>Naskah.</b> AI menulis naskah, per episode kalau formatnya serial.</p></div>
+          </div>
+          <div class="panel" role="tabpanel" id="drama-p4" aria-labelledby="drama-s4">
+            <div class="screen-bar"><img src="assets/logo-32.png" width="18" height="18" alt=""><span>Drama</span><span class="crumb">Shot list</span></div>
+            <div class="ph-shot" data-src="assets/fitur/drama-4.jpg" data-alt="Tampilan aplikasi CuanBro, Drama: langkah Shot list">
+              <svg class="ph-ring" aria-hidden="true"><use href="#c-ring"/></svg>
+              <span class="ph-ico"><svg aria-hidden="true"><use href="#i-mask"/></svg></span>
+              <b>Shot list</b>
+              <span>Screenshot langkah ini menyusul</span>
+            </div>
+            <div class="panel-cap"><span class="step-n">4</span><p><b>Shot list.</b> Naskah dipecah jadi daftar shot untuk tiap adegan.</p></div>
+          </div>
+          <div class="panel" role="tabpanel" id="drama-p5" aria-labelledby="drama-s5">
+            <div class="screen-bar"><img src="assets/logo-32.png" width="18" height="18" alt=""><span>Drama</span><span class="crumb">Hasil</span></div>
+            <div class="ph-shot" data-src="assets/fitur/drama-5.jpg" data-alt="Tampilan aplikasi CuanBro, Drama: langkah Hasil">
+              <svg class="ph-ring" aria-hidden="true"><use href="#c-ring"/></svg>
+              <span class="ph-ico"><svg aria-hidden="true"><use href="#i-mask"/></svg></span>
+              <b>Hasil</b>
+              <span>Screenshot langkah ini menyusul</span>
+            </div>
+            <div class="panel-cap"><span class="step-n">5</span><p><b>Hasil.</b> Generate tiap shot, lalu susun jadi satu episode.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-head rise"><h3>Demo hasil</h3><p>Contoh hasil yang dibuat dengan Drama.</p></div>
+      <div class="phones">
+        <figure class="phone rise"><div class="phone-screen" data-src="assets/fitur/drama-demo-1.mp4" data-label="Demo Drama: Cinta di toko kaos, episode 1"><span class="ph-segs" aria-hidden="true"><i></i><i></i><i></i></span><svg class="ph-ring" aria-hidden="true"><use href="#c-ring"/></svg><span class="ph-play" aria-hidden="true"><svg><use href="#play"/></svg></span><span class="ph-soon">Demo menyusul</span></div><figcaption>Cinta di toko kaos, episode 1</figcaption></figure>
+        <figure class="phone rise"><div class="phone-screen" data-src="assets/fitur/drama-demo-2.mp4" data-label="Demo Drama: Salah kirim paket"><span class="ph-segs" aria-hidden="true"><i></i><i></i><i></i></span><svg class="ph-ring" aria-hidden="true"><use href="#c-ring"/></svg><span class="ph-play" aria-hidden="true"><svg><use href="#play"/></svg></span><span class="ph-soon">Demo menyusul</span></div><figcaption>Salah kirim paket</figcaption></figure>
+        <figure class="phone rise"><div class="phone-screen" data-src="assets/fitur/drama-demo-3.mp4" data-label="Demo Drama: Cinta di toko kaos, episode 2"><span class="ph-segs" aria-hidden="true"><i></i><i></i><i></i></span><svg class="ph-ring" aria-hidden="true"><use href="#c-ring"/></svg><span class="ph-play" aria-hidden="true"><svg><use href="#play"/></svg></span><span class="ph-soon">Demo menyusul</span></div><figcaption>Cinta di toko kaos, episode 2</figcaption></figure>
+      </div>
+  </div>
+</article>
+
+<nav class="fd-pager" aria-label="Fitur lain">
+  <div class="container fd-pager-in">
+    <a class="fd-pg fd-prev" href="fitur-stickyman-motion.html"><small><svg aria-hidden="true"><use href="#arrow"/></svg>Sebelumnya</small><b>Stickyman Motion</b><span>Ide jadi video stickyman atau serial</span></a>
+    <a class="fd-pg fd-all" href="fitur.html"><small>Semua fitur</small><b>Peta 15 menu</b></a>
+    <a class="fd-pg fd-next" href="fitur-pembuat-halaman.html"><small>Berikutnya<svg aria-hidden="true"><use href="#arrow"/></svg></small><b>Pembuat Halaman</b><span>Bikin dan edit landing page</span></a>
+  </div>
+</nav>
+
+<section class="fp-end" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta rise">
+      <div class="cta-deco" aria-hidden="true">
+        <svg class="cta-c cta-c1"><use href="#c-ring"/></svg>
+        <svg class="cta-c cta-c2"><use href="#c-ring"/></svg>
+      </div>
+      <h2 id="cta-title">Coba semua menu gratis 7 hari.</h2>
+      <p>Tanpa kartu kredit. Setelah itu Rp49.000 per PC.</p>
+      <a class="btn btn-cyan fp-cta-btn" href="index.html#download"><svg><use href="#play"/></svg>Download CuanBro</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="assets/logo-64.png" width="32" height="32" alt=""><span>CuanBro</span></a>
+        <p>Studio konten video AI untuk affiliator dan seller Indonesia.</p>
+      </div>
+      <div class="foot-col"><b>Produk</b><a href="fitur.html">Fitur</a><a href="index.html#cara-kerja">Cara kerja</a><a href="index.html#harga">Harga</a></div>
+      <div class="foot-col"><b>Download</b><a href="index.html#download">Windows</a><a href="index.html#download">macOS</a><a href="index.html#download">Linux</a></div>
+      <div class="foot-col"><b>Bantuan</b><a href="index.html#faq">FAQ</a><a href="index.html#lock-sec">DNA Product Lock</a></div>
+    </div>
+    <p class="foot-word" aria-hidden="true">CuanBro</p>
+    <div class="foot-last">
+      <span>© 2026 CuanBro</span>
+      <a href="#top">Kembali ke atas ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="nav.js"></script>
+<script src="fitur.js"></script>
+</body>
+</html>
