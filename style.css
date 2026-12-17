@@ -97,14 +97,8 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015
 .hero-actions { margin-top: var(--s-7); display: flex; justify-content: center; gap: var(--s-3); flex-wrap: wrap; }
 .hero-note { margin-top: var(--s-4); font-size: 14px; color: var(--muted); }
 
-.stage {
-  position: relative; margin-top: var(--s-10); overflow: hidden;
-  background: var(--accent); border-radius: var(--r-xl);
-}
-.stage-c { position: absolute; pointer-events: none; }
-.stage-c1 { width: 760px; height: 760px; right: -170px; top: -120px; color: var(--cyan); }
-.stage-c2 { width: 520px; height: 520px; left: -200px; bottom: -260px; color: #3d57ff; transform: rotate(180deg); }
-.stage-inner { position: relative; display: flex; justify-content: center; align-items: flex-start; gap: var(--s-7); padding: var(--s-9) var(--s-7); }
+.stage { position: relative; margin-top: var(--s-10); }
+.stage-inner { position: relative; display: flex; justify-content: center; align-items: flex-start; gap: var(--s-7); padding: 4px; }
 
 /* App fragment (real CuanBro UI, rebuilt) */
 .app { width: 960px; height: 660px; display: flex; flex: none; background: #fff; color: #111; border-radius: var(--r-md); box-shadow: 0 30px 60px -24px rgba(5, 10, 46, 0.45); overflow: hidden; font: 400 14px/1.35 var(--font); }
@@ -273,15 +267,6 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015
 .plan-pro { background: var(--accent); color: #fff; border-color: var(--accent); }
 .plan-pro .plan-for, .plan-pro .plan-price small { color: rgba(255, 255, 255, 0.9); }
 .plan-pro .plan-list svg { color: var(--cyan); }
-.calc { margin: calc(-1 * var(--s-3)) 0 var(--s-7); padding: var(--s-5) var(--s-6); background: var(--navy); border-radius: var(--r-md); }
-.calc p { font-size: 17px; line-height: 1.75; font-weight: 500; }
-.calc-in { position: relative; display: inline-flex; align-items: baseline; gap: 4px; background: #fff; color: var(--on-light); border-radius: 99px; padding: 0 var(--s-3); font-weight: 600; }
-.calc-in input { font: inherit; border: 0; outline: 0; width: 5.6ch; background: transparent; color: inherit; padding: 2px 0; }
-.calc-in::before { content: ""; position: absolute; inset: -6px 0; }
-.calc-in:focus-within { outline: 3px solid var(--cyan); }
-.calc output { color: var(--cyan); font-weight: 700; display: inline-block; }
-.calc output.bump { animation: bump 320ms var(--ease); }
-@keyframes bump { from { transform: translateY(-6px); opacity: 0.4; } to { transform: none; opacity: 1; } }
 
 /* ---------- FAQ ---------- */
 .faq { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s-11); align-items: start; }
@@ -397,68 +382,12 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015
 .js .swap:not(.in) .swap-topic { opacity: 0; scale: 0.5; }
 .js .swap:not(.in) .swap-new > * { opacity: 0; transform: translateY(10px); }
 
-/* ---------- What's inside: fifteen modules in the app's four groups ---------- */
-.groups {
-  display: grid; gap: var(--gap); align-items: start;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr);
-  grid-template-areas: "aset video alat" "halaman video alat";
-}
-.group-aset { grid-area: aset; } .group-video { grid-area: video; } .group-halaman { grid-area: halaman; } .group-alat { grid-area: alat; }
-.group { padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); }
-.group-head { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "ico n" "txt txt"; align-items: center; gap: var(--s-4); padding: 4px 4px var(--s-5); border-bottom: 1px dashed var(--line); }
-.group-head > div { grid-area: txt; } .group-n { grid-area: n; justify-self: end; } .group-ico { grid-area: ico; }
-.group-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--tone); color: #fff; box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--tone) 80%, transparent); }
-.group-ico svg { width: 22px; height: 22px; }
-.group-head h3 { font-size: 19px; line-height: 1.25; }
-.group-head p { margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--muted); }
-.group-n { padding: 4px 10px; border-radius: 999px; background: var(--tint); color: var(--tone); font-size: 12px; font-weight: 700; white-space: nowrap; }
-.group-list { list-style: none; display: grid; gap: 2px; margin-top: var(--s-3); }
-.group-video .group-list { grid-template-columns: 1fr 1fr; }
-.group-list a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--s-3); padding: 10px; border-radius: var(--r-sm); color: var(--ink); text-decoration: none; transition: background-color 160ms; }
-.group-list svg { width: 20px; height: 20px; margin-top: 1px; color: var(--tone); }
-.group-list b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
-.group-list small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--muted); }
-@media (hover: hover) and (pointer: fine) { .group-list a:hover { background: color-mix(in srgb, var(--tint) 70%, transparent); } }
-.groups-more { margin-top: var(--s-8); text-align: center; }
-@media (max-width: 1024px) {
-  .groups { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "video video" "aset alat" "halaman alat"; }
-}
-@media (max-width: 640px) {
-  .groups { grid-template-columns: minmax(0, 1fr); grid-template-areas: "video" "aset" "halaman" "alat"; }
-  .group-video .group-list { grid-template-columns: 1fr; }
-}
 
-/* ---------- Module tour: a sidebar like the app's, the picked module's page in a window ---------- */
-.show { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: var(--s-10); align-items: start; }
-.show-list { display: grid; gap: 2px; }
-.show-group { margin: var(--s-4) 10px 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.show-group:first-child { margin-top: 0; }
-.show-tab {
-  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--s-3); width: 100%;
-  padding: 6px 10px 6px 6px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink);
-  font: inherit; text-align: left; cursor: pointer; transition: background-color 160ms, box-shadow 160ms, transform 160ms var(--ease);
-}
-.show-tab:active { transform: scale(0.98); }
-.show-ico { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--tint); color: var(--tone); transition: background-color 160ms, color 160ms; }
-.show-ico svg { width: 17px; height: 17px; }
-.show-txt b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
-.show-tab[aria-selected="true"] { background: var(--card); box-shadow: 0 1px 2px rgba(11, 16, 48, 0.05), 0 10px 24px -14px rgba(11, 16, 48, 0.25); }
-.show-tab[aria-selected="true"] .show-ico { background: var(--tone); color: #fff; }
-@media (hover: hover) and (pointer: fine) { .show-tab[aria-selected="false"]:hover { background: color-mix(in srgb, var(--card) 60%, transparent); } }
-/* stage: tinted in the picked module's group colour; stays in view while the long list scrolls past */
-.show-stage {
-  position: sticky; top: 96px; display: grid; justify-items: center; gap: var(--s-6); padding: var(--s-8) var(--s-8) var(--s-6); border-radius: var(--r-xl); overflow: hidden; isolation: isolate;
-  background: radial-gradient(60% 50% at 50% 40%, rgba(255, 255, 255, 0.8), transparent 72%), var(--tint);
-  transition: background-color 420ms ease;
-}
-.show-ring { position: absolute; z-index: -1; width: 110%; height: auto; aspect-ratio: 1; left: -5%; top: -20%; color: var(--tone); opacity: 0.1; pointer-events: none; transition: color 420ms ease; }
 .show-win {
   width: 100%; border-radius: 14px; overflow: hidden; background: #fff; color: #111;
   box-shadow: 0 0 0 1px rgba(11, 16, 48, 0.08), 0 40px 70px -30px color-mix(in srgb, var(--tone) 60%, transparent), 0 12px 24px -12px rgba(11, 16, 48, 0.25);
   transition: opacity 260ms var(--ease), transform 320ms var(--ease), filter 260ms var(--ease), box-shadow 420ms ease;
 }
-/* swap: out fast, in a touch slower; blur hides the crossfade between two pages */
-.show-win.is-out { opacity: 0; transform: scale(0.98); filter: blur(6px); transition-duration: 150ms; }
 .show-win-bar { position: relative; display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; background: #f4f5f8; border-bottom: 1px solid #e8e9ee; }
 .show-win-bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
 .show-win-bar i:nth-child(2) { background: #febc2e; }
@@ -467,59 +396,127 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015
 .show-win-bar b { color: #111; font-weight: 600; }
 .show-win-bar b::before { content: "/"; margin: 0 6px; color: #b5b8c2; font-weight: 400; }
 .show-win-body { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #fff; }
-.show-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } /* whole screenshot, never cropped; wider ones get a thin white band */
-.show-shot[hidden] { display: none; }
 /* hero: the same app window, playing the tour video */
 .hero-win { --tone: #2340ff; width: min(1040px, 100%); }
 .hero-video { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* several screens of one module: crossfade, since the screens share most of their layout only the changed parts move */
-.show-reel { position: absolute; inset: 0; }
-.show-reel[hidden] { display: none; }
-.show-reel-imgs img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 320ms ease; }
-.show-reel-imgs img.is-on { opacity: 1; }
-.show-steps {
-  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px;
-  padding: 2px 8px 2px 14px; border-radius: 999px; background: rgba(17, 18, 24, 0.86); color: #fff; font-size: 12px;
-  box-shadow: 0 8px 24px -8px rgba(11, 16, 48, 0.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+.hero-tour { display: grid; gap: var(--s-5); width: min(1040px, 100%); }
+.hero-tour .hero-win { width: 100%; }
+/* module tabs: a segmented control above the window; the active one fills as its chapter plays */
+.hero-tabs {
+  position: relative; /* offsetParent for the tab-centring scroll in main.js */
+  display: flex; gap: 2px; width: fit-content; max-width: 100%; margin: 0 auto; padding: 4px;
+  border-radius: 999px; background: color-mix(in srgb, var(--ink) 6%, var(--card)); overflow-x: auto; scrollbar-width: none;
 }
-.show-step-name { width: 17ch; font-weight: 600; white-space: nowrap; }
-.show-segs { display: flex; }
-.show-segs button { width: 22px; height: 26px; padding: 0 3px; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
-.show-segs i { display: block; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
-.show-segs i::after { content: ""; display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
-.show-segs .is-done i::after { transform: scaleX(1); }
-/* one screen per second; the end of this fill moves the reel on (main.js) */
-.show-segs .is-on i::after { animation: segFill 1000ms linear forwards; }
-.show-reel.is-idle .show-segs .is-on i::after { animation-play-state: paused; }
-@media (hover: hover) and (pointer: fine) { .show-win-body:hover .show-segs .is-on i::after { animation-play-state: paused; } }
-@media (prefers-reduced-motion: reduce) { .show-segs .is-on i::after { animation: none; transform: scaleX(1); } }
-@keyframes segFill { to { transform: scaleX(1); } }
-@media (max-width: 640px) { .show-steps { bottom: 8px; padding: 0 6px; } .show-step-name { display: none; } .show-segs button { width: 16px; padding: 0 2px; } }
-.show-cap { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); width: 100%; max-width: 560px; padding: var(--s-2) var(--s-2) var(--s-2) var(--s-5); border-radius: 999px; background: #fff; color: var(--on-light); box-shadow: 0 10px 24px -14px rgba(11, 16, 48, 0.3); }
-.show-cap b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
-.show-cap small { display: block; font-size: 13px; color: #4d556d; }
-.show-cap .btn { flex: none; }
-.show-cap .btn-ink { background: var(--on-light); color: #fff; } /* the caption pill stays white in both themes */
-@media (max-width: 960px) {
-  .show { grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
-  .show-side { text-align: center; }
-  /* list turns into a row of chips above the stage */
-  .show-list { display: flex; gap: var(--s-2); margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter); overflow-x: auto; scrollbar-width: none; text-align: left; }
-  .show-list::-webkit-scrollbar { display: none; }
-  .show-group { display: none; }
-  .show-tab { flex: none; width: auto; grid-template-columns: auto auto; gap: var(--s-2); padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--card); }
-  .show-ico { border-radius: 50%; }
-  .show-txt b { font-size: 14px; white-space: nowrap; }
-  .show-stage { position: relative; top: auto; }
+.hero-tabs::-webkit-scrollbar { display: none; }
+.hero-tab {
+  position: relative; overflow: hidden; flex: none; display: inline-flex; align-items: center;
+  padding: 8px 16px; border: 0; border-radius: 999px; background: transparent;
+  color: var(--muted); font: 600 14px/1.2 var(--font); white-space: nowrap; cursor: pointer;
+  transition: background-color 160ms, color 160ms, box-shadow 160ms, transform 160ms var(--ease);
 }
-@media (max-width: 720px) {
-  .show-stage { padding: var(--s-6) var(--s-4) var(--s-4); border-radius: var(--r-lg); }
-  .show-win { border-radius: 10px; }
-  .show-win-bar { height: 28px; }
-  .show-win-bar span { display: none; }
-  .show-cap { border-radius: var(--r-md); flex-direction: column; align-items: stretch; text-align: center; padding: var(--s-4); }
+.hero-tab:active { transform: scale(0.97); }
+.hero-tab[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(11, 16, 48, 0.08), 0 4px 12px -6px rgba(11, 16, 48, 0.25); }
+.hero-tab i { position: absolute; left: 14px; right: 14px; bottom: 3px; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform 260ms linear; opacity: 0; }
+.hero-tab[aria-pressed="true"] i { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .hero-tab[aria-pressed="false"]:hover { color: var(--ink); } }
+@media (prefers-reduced-motion: reduce) { .hero-tab i { display: none; } }
+
+/* agents CuanBro runs on: their real marks, so "you need one of these" reads at a glance */
+.agents { margin-top: var(--s-6); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s-3); }
+.agents-t { font-size: 16px; color: var(--muted); }
+.agents-t b { color: var(--ink); font-weight: 600; }
+.agents-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); }
+.agents-list li {
+  display: inline-flex; align-items: center; gap: var(--s-2); padding: 7px 14px 7px 9px; border-radius: 999px;
+  background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 4px 12px -8px rgba(11, 16, 48, 0.3); font-size: 15px; font-weight: 600;
 }
-@media (prefers-reduced-motion: reduce) { .show-win.is-out { transform: none; filter: none; } }
+.agents-list img { width: 22px; height: 22px; }
+
+/* Pricing: "bring your own AI agent" card. CuanBro's icon wires into a dock of the agent logos */
+.byo {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-8);
+  max-width: 960px; margin: 0 auto var(--gap); padding: var(--s-7) var(--s-8); border-radius: var(--r-lg); overflow: hidden;
+  background: radial-gradient(120% 140% at 100% 50%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%), var(--card);
+  border: 1px solid var(--line);
+}
+.byo h3 { font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; }
+.byo-copy p { margin-top: var(--s-2); max-width: 42ch; font-size: 16px; color: var(--muted); }
+.byo-link { display: flex; align-items: center; }
+.byo-app { position: relative; display: grid; place-items: center; width: 60px; height: 60px; flex: none; border-radius: 18px; background: var(--navy); box-shadow: 0 10px 24px -12px rgba(11, 16, 48, 0.6); }
+/* the wire: a dashed line from CuanBro to the agents */
+.byo-wire { position: relative; width: 72px; height: 2px; background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 10px); }
+.byo-dock {
+  list-style: none; margin: 0; display: flex; gap: var(--s-3); padding: 12px 14px 10px; border-radius: 22px;
+  background: color-mix(in srgb, var(--ink) 4%, var(--card)); box-shadow: inset 0 0 0 1px var(--line);
+}
+.byo-dock li { display: grid; justify-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+/* tiles stay white in both themes: the logos are drawn for a light ground */
+.byo-dock span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(11, 16, 48, 0.08), 0 8px 18px -10px rgba(11, 16, 48, 0.35); transition: transform 220ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .byo-dock li:hover span { transform: translateY(-4px); } }
+/* Live link: every 2s CuanBro sends a ripple and a spark down the wire; the agent whose turn it is lifts and glows
+   in its own colour, so the three take turns being "connected" over a 6s loop. */
+.byo-dock li:nth-child(1) { --glow: #d97757; } .byo-dock li:nth-child(2) { --glow: #6b6cff; } .byo-dock li:nth-child(3) { --glow: #3186ff; }
+@media (prefers-reduced-motion: no-preference) {
+  .byo-wire { background-size: 10px 2px; animation: byoMarch 0.8s linear infinite; }
+  .byo-wire::after {
+    content: ""; position: absolute; top: -3px; left: 0; width: 22px; height: 8px; border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--accent)); box-shadow: 4px 0 10px color-mix(in srgb, var(--accent) 60%, transparent);
+    opacity: 0; animation: byoSpark 2s var(--ease-in-out) infinite;
+  }
+  .byo-app::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 2px var(--accent); opacity: 0; animation: byoRipple 2s ease-out infinite; }
+  .byo-dock span { animation: byoTurn 6s var(--ease-in-out) infinite; }
+  .byo-dock li:nth-child(2) span { animation-delay: 2s; }
+  .byo-dock li:nth-child(3) span { animation-delay: 4s; }
+  .byo-dock li { animation: byoName 6s var(--ease-in-out) infinite; }
+  .byo-dock li:nth-child(2) { animation-delay: 2s; }
+  .byo-dock li:nth-child(3) { animation-delay: 4s; }
+  /* entrance: the tiles drop into the dock one by one when the card first shows */
+  .js .byo.rise .byo-dock li { scale: 0.6; opacity: 0; transition: scale 520ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 300ms ease; }
+  .js .byo.rise.in .byo-dock li { scale: 1; opacity: 1; }
+  .js .byo.rise.in .byo-dock li:nth-child(2) { transition-delay: 90ms; }
+  .js .byo.rise.in .byo-dock li:nth-child(3) { transition-delay: 180ms; }
+}
+@keyframes byoMarch { to { background-position-x: 10px; } }
+@keyframes byoSpark { 0% { translate: 0; opacity: 0; } 12% { opacity: 1; } 42% { translate: 54px; opacity: 1; } 52%, 100% { translate: 60px; opacity: 0; } }
+@keyframes byoRipple { 0% { scale: 1; opacity: 0.7; } 55%, 100% { scale: 1.45; opacity: 0; } }
+@keyframes byoTurn {
+  0%, 12% { translate: 0; box-shadow: 0 1px 2px rgba(11, 16, 48, 0.08), 0 8px 18px -10px rgba(11, 16, 48, 0.35); }
+  18%, 34% { translate: 0 -6px; box-shadow: 0 0 0 2px var(--glow), 0 14px 28px -10px color-mix(in srgb, var(--glow) 70%, transparent); }
+  42%, 100% { translate: 0; box-shadow: 0 1px 2px rgba(11, 16, 48, 0.08), 0 8px 18px -10px rgba(11, 16, 48, 0.35); }
+}
+@keyframes byoName { 0%, 12%, 42%, 100% { color: var(--muted); } 18%, 34% { color: var(--ink); } }
+[data-theme="dark"] .byo-app { background: var(--elevated); box-shadow: inset 0 0 0 1px var(--line); }
+@media (max-width: 860px) { .byo { grid-template-columns: 1fr; gap: var(--s-6); padding: var(--s-6); } .byo-link { justify-content: flex-start; } }
+@media (max-width: 420px) { .byo-app, .byo-wire { display: none; } }
+
+/* ---------- Modules: two rows of cards drifting sideways (marquee), each card opens its module page ---------- */
+.mods { display: grid; gap: var(--gap); }
+.mq { overflow-x: auto; scrollbar-width: none; padding: 8px 0 20px; }
+.mq::-webkit-scrollbar { display: none; }
+.mq-track { list-style: none; margin: 0; padding: 0 var(--gutter); display: flex; width: max-content; }
+.mq-track li { flex: none; width: 300px; margin-right: var(--gap); } /* margin, not gap: two equal halves make -50% a seamless loop */
+.mq.is-on { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.mq.is-on .mq-track { padding: 0; animation: mq 70s linear infinite; }
+.mq.is-on + .mq.is-on .mq-track { animation-direction: reverse; }
+.mq.is-on:hover .mq-track, .mq.is-on:focus-within .mq-track { animation-play-state: paused; }
+@keyframes mq { to { transform: translateX(-50%); } }
+.mod {
+  display: flex; flex-direction: column; height: 100%; padding: 22px 22px 24px; border-radius: 28px; background: var(--card);
+  color: var(--ink); text-decoration: none; transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+/* the thumb is one whole element of the app (never sliced), shown entire on a soft panel whatever its shape */
+.mod-shot { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 16px; background: color-mix(in srgb, var(--ink) 5%, var(--card)); }
+/* absolute, so a tall thumb cannot stretch the 4:3 frame */
+.mod-shot img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; filter: drop-shadow(0 6px 12px rgba(11, 16, 48, 0.18)); transition: transform 420ms var(--ease); }
+.mod b { display: block; margin-top: var(--s-5); font-size: 17px; font-weight: 600; line-height: 1.3; }
+.mod small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+@media (hover: hover) and (pointer: fine) {
+  .mod:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(11, 16, 48, 0.35); }
+  .mod:hover .mod-shot img { transform: scale(1.04); }
+}
+.mod:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.groups-more { margin-top: var(--s-6); text-align: center; }
+@media (max-width: 720px) { .show-win { border-radius: 10px; } .show-win-bar { height: 28px; } .show-win-bar span { display: none; } }
 
 /* ---------- Who it is for ---------- */
 #untuk-siapa { padding-bottom: var(--section); }
@@ -532,17 +529,16 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015
 /* ---------- Motion ---------- */
 .js .rise { opacity: 0; transform: translateY(20px); }
 .js .rise.in { opacity: 1; transform: none; transition: opacity 700ms var(--ease), transform 700ms var(--ease); transition-delay: var(--d, 0ms); }
-.js .shutter { clip-path: inset(100% 0 0 0 round var(--r-xl)); }
+/* the reveal clip reaches past the stage so the window shadow is never cut */
+.js .shutter { clip-path: inset(100% -80px -80px -80px); }
 .js .shutter .stage-inner { transform: translateY(60px) scale(1.04); }
-.js .shutter .stage-c1 { transform: rotate(-50deg); }
-.js .shutter.in { clip-path: inset(0 0 0 0 round var(--r-xl)); transition: clip-path 1100ms cubic-bezier(0.77, 0, 0.18, 1) 250ms; }
+.js .shutter.in { clip-path: inset(-80px -80px -80px -80px); transition: clip-path 1100ms cubic-bezier(0.77, 0, 0.18, 1) 250ms; }
 .js .shutter.in .stage-inner { transform: none; transition: transform 1300ms var(--ease) 300ms; }
-.js .shutter.in .stage-c1 { transform: none; transition: transform 1600ms var(--ease) 300ms; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 1ms !important; animation: none !important; }
-  .js .rise, .js .shutter, .js .shutter .stage-inner, .js .shutter .stage-c1 { opacity: 1; transform: none; clip-path: none; }
+  .js .rise, .js .shutter, .js .shutter .stage-inner { opacity: 1; transform: none; clip-path: none; }
   .js .hero-title .w { opacity: 1; transform: none; filter: none; }
   .js .swap .swap-card, .js .swap .swap-topic, .js .swap .swap-new > * { opacity: 1; transform: none; scale: 1; }
   .js .swap .swap-strike { background-size: 100% 2px; }
@@ -756,12 +752,12 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015
 .ph-ico svg { width: 36px; height: 36px; }
 .ph-shot b { position: relative; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; letter-spacing: -0.02em; }
 .ph-shot > span:last-child { position: relative; font-size: 14px; color: var(--sub); }
-.ph-shot.is-real { padding: 0; }
+.ph-shot.is-real { padding: 0; aspect-ratio: 16 / 9; background: #fff; } /* real screens keep their own shape, never cropped */
 .panel-cap { display: flex; align-items: flex-start; gap: var(--s-4); padding: var(--s-5) var(--s-3) var(--s-2); }
 .panel-cap .step-n { background: var(--hi); color: var(--hi-text); }
 .panel-cap p { max-width: 70ch; padding-top: 4px; font-size: 17px; line-height: 1.55; }
 .panel-cap b { font-weight: 700; }
-.ph-shot img { width: 100%; height: 100%; object-fit: cover; }
+.ph-shot img { width: 100%; height: 100%; object-fit: contain; }
 
 /* Demos: phone frames fanned out */
 .demo-head { margin-top: var(--s-12); display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3) var(--s-5); flex-wrap: wrap; }
@@ -1228,7 +1224,6 @@ button.app-link:focus-visible { outline: 2px solid var(--accent); outline-offset
 @media (max-width: 1080px) { .app { zoom: 0.92; } }
 @media (max-width: 1000px) { .app { zoom: 0.82; } }
 @media (max-width: 900px) { .app { zoom: 0.72; } }
-@media (max-width: 860px) { .stage-inner { padding: var(--s-7) var(--s-5); } }
 @media (max-width: 780px) { .app { zoom: 0.64; } }
 
 /* ---------- Theme toggle ---------- */
@@ -1264,15 +1259,7 @@ button.app-link:focus-visible { outline: 2px solid var(--accent); outline-offset
 }
 [data-theme="dark"] .feat { --frame: #353c4d; }
 [data-theme="dark"] .feat[data-tone="dark"] { --panel: #181a20; --panel-2: #282c36; }
-/* module tour: the group colour becomes a glow on a dark stage; the window and caption stay light, like the app */
-[data-theme="dark"] .show-ico { background: color-mix(in srgb, var(--tone) 22%, var(--card)); color: color-mix(in srgb, var(--tone) 55%, #fff); }
-[data-theme="dark"] .show-tab[aria-selected="true"] .show-ico { background: var(--tone); color: #fff; }
-[data-theme="dark"] .show-stage {
-  background: radial-gradient(55% 45% at 50% 42%, color-mix(in srgb, var(--tone) 34%, transparent), transparent 72%) color-mix(in srgb, var(--tone) 12%, var(--card));
-}
-[data-theme="dark"] .show-ring { opacity: 0.16; }
+/* hero tabs: the active pill must sit above the track, so it takes the raised surface */
+[data-theme="dark"] .hero-tabs { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+[data-theme="dark"] .hero-tab[aria-pressed="true"] { background: var(--elevated); }
 [data-theme="dark"] .show-win { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 40px 70px -30px color-mix(in srgb, var(--tone) 55%, transparent); }
-/* module groups: the group colour becomes a muted glow instead of a pastel fill */
-[data-theme="dark"] .group-n { background: color-mix(in srgb, var(--tone) 20%, var(--card)); color: color-mix(in srgb, var(--tone) 50%, #fff); }
-[data-theme="dark"] .group-list svg { color: color-mix(in srgb, var(--tone) 50%, #fff); }
-@media (hover: hover) and (pointer: fine) { [data-theme="dark"] .group-list a:hover { background: color-mix(in srgb, var(--tone) 14%, transparent); } }

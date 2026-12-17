@@ -87,6 +87,6 @@ lock?.querySelector('#lock-switch').addEventListener('click', (e) => {
   const on = sw.getAttribute('aria-checked') !== 'true';
   sw.setAttribute('aria-checked', String(on));
   lock.dataset.locked = String(on);
-  document.getElementById('lock-word').textContent = on ? 'tetap sama' : 'berubah-ubah';
-  document.getElementById('lock-value').textContent = on ? 'Terkunci. Coba matikan.' : 'Tidak terkunci. Produk bisa berubah.';
+  document.getElementById('lock-word').textContent = on ? 'stays the same' : 'keeps changing';
+  document.getElementById('lock-value').textContent = on ? 'Locked. Try switching it off.' : 'Unlocked. The product can change.';
 });

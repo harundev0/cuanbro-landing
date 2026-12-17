@@ -45,115 +45,49 @@ const onScrollNav = () => nav.classList.toggle('is-scrolled', scrollY > 8);
 addEventListener('scroll', onScrollNav, { passive: true });
 onScrollNav();
 
-// Hero video: a looping tour of every module's real screens. The window title follows the module on screen; the
-// video only plays while visible, and stays on its first frame for reduced motion.
+// Hero video: the tour plays only the chapters of the tabbed main modules, one after another, and loops. A tab
+// jumps to its chapter; the active tab fills as its chapter plays. Plays only while visible, holds still for reduced motion.
 const heroVid = document.querySelector('.hero-video');
 const heroTitle = heroVid.closest('.show-win').querySelector('.show-win-bar b');
-const chapters = heroVid.dataset.chapters.split('|').map((c) => c.split(/:(.*)/s)).map(([t, n]) => [Number(t), n]);
+const heroTabs = [...document.querySelectorAll('.hero-tab')];
+let heroOn = heroTabs[0];
+const heroPick = (tab, seek) => {
+  heroOn = tab;
+  heroTabs.forEach((t) => { t.setAttribute('aria-pressed', String(t === tab)); t.style.setProperty('--p', 0); });
+  heroTitle.textContent = tab.textContent.trim();
+  // on phones the tab row scrolls sideways: keep the active tab in view (scrollIntoView would move the page too)
+  const row = tab.parentElement;
+  row.scrollTo({ left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+  if (seek) heroVid.currentTime = Number(tab.dataset.start);
+};
 heroVid.addEventListener('timeupdate', () => {
-  const name = chapters.findLast(([t]) => t <= heroVid.currentTime)[1];
-  if (heroTitle.textContent !== name) heroTitle.textContent = name;
+  const start = Number(heroOn.dataset.start);
+  const end = Number(heroOn.dataset.end);
+  const t = heroVid.currentTime;
+  if (t < end) { heroOn.style.setProperty('--p', Math.max(0, (t - start) / (end - start))); return; }
+  const next = heroTabs[(heroTabs.indexOf(heroOn) + 1) % heroTabs.length];
+  // back-to-back chapters just keep playing; a gap (or the loop back to the start) needs a jump
+  heroPick(next, Number(next.dataset.start) !== end);
 });
+heroVid.addEventListener('ended', () => heroPick(heroTabs[0], true));
+heroTabs.forEach((t) => t.addEventListener('click', () => {
+  heroPick(t, true);
+  if (!reduce) heroVid.play().catch(() => {});
+}));
 if (reduce) heroVid.removeAttribute('autoplay');
 new IntersectionObserver(([e]) => { if (!reduce) { if (e.isIntersecting) heroVid.play().catch(() => {}); else heroVid.pause(); } }).observe(heroVid);
 
-// Module tour: each tab shows its module's real screenshot (data-shot) in the window.
-const stage = document.getElementById('show-stage');
-const showTabs = [...document.querySelectorAll('.show-tab')];
-const win = stage.querySelector('.show-win');
-const winBody = win.querySelector('.show-win-body');
-const shot = win.querySelector('.show-shot');
-const showCap = stage.querySelector('.show-cap');
-// Tabs with data-shots play several real screens in turn. The fill animation of the active step is the timer:
-// when it ends the next screen shows, so hover (or reduced motion, which drops the animation) holds the screen.
-const reel = winBody.querySelector('.show-reel');
-const reelImgs = reel.querySelector('.show-reel-imgs');
-const reelSegs = reel.querySelector('.show-segs');
-const reelGo = (i) => {
-  [...reelImgs.children].forEach((im, k) => im.classList.toggle('is-on', k === i));
-  [...reelSegs.children].forEach((s, k) => {
-    s.classList.toggle('is-on', k === i);
-    s.classList.toggle('is-done', k < i);
-    s.toggleAttribute('aria-current', k === i);
+// Module rows drift sideways like a marquee. One copy of the cards is appended so the loop has no seam; the copy is
+// hidden from assistive tech and the tab order. Without script, or for reduced motion, a row just scrolls by hand.
+if (!reduce) document.querySelectorAll('[data-mq]').forEach((mq) => {
+  const track = mq.querySelector('.mq-track');
+  [...track.children].forEach((li) => {
+    const copy = li.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.inert = true;
+    track.append(copy);
   });
-  reel.querySelector('.show-step-name').textContent = reelSegs.children[i].getAttribute('aria-label');
-};
-const reelIndex = (el) => [...reelSegs.children].indexOf(el.closest('button'));
-reelSegs.addEventListener('animationend', (e) => reelGo((reelIndex(e.target) + 1) % reelSegs.children.length));
-reelSegs.addEventListener('click', (e) => { if (e.target.closest('button')) reelGo(reelIndex(e.target)); });
-new IntersectionObserver(([e]) => reel.classList.toggle('is-idle', !e.isIntersecting), { threshold: 0.4 }).observe(winBody);
-let showSeq = 0;
-const showFill = (tab) => {
-  const d = tab.dataset;
-  const name = tab.querySelector('b').textContent;
-  win.querySelector('.show-win-bar b').textContent = name;
-  // a late answer from an earlier tab must not land on this one
-  const seq = ++showSeq;
-  reel.hidden = !d.shots;
-  if (d.shots) {
-    const steps = d.steps.split('|');
-    reelImgs.replaceChildren(...d.shots.split('|').map((src, k) => Object.assign(new Image(), { src, alt: `${name}: ${steps[k]}`, decoding: 'async' })));
-    reelSegs.replaceChildren(...steps.map((s) => Object.assign(document.createElement('button'), { type: 'button', innerHTML: '<i></i>', ariaLabel: s })));
-    reelGo(0);
-    shot.hidden = true;
-    return;
-  }
-  reelImgs.replaceChildren();
-  reelSegs.replaceChildren();
-  const img = new Image();
-  img.onload = () => {
-    if (seq !== showSeq) return;
-    shot.src = img.src;
-    shot.alt = `Tampilan modul ${name} di aplikasi CuanBro`;
-    shot.hidden = false;
-  };
-  img.src = d.shot;
-};
-const showSelect = (tab) => {
-  if (tab.getAttribute('aria-selected') === 'true') return;
-  showTabs.forEach((t) => {
-    const on = t === tab;
-    t.setAttribute('aria-selected', String(on));
-    t.tabIndex = on ? 0 : -1;
-  });
-  stage.setAttribute('aria-labelledby', tab.id);
-  stage.style.setProperty('--tint', tab.style.getPropertyValue('--tint'));
-  stage.style.setProperty('--tone', tab.style.getPropertyValue('--tone'));
-  showCap.querySelector('b').textContent = tab.querySelector('b').textContent;
-  showCap.querySelector('small').textContent = tab.dataset.sub;
-  showCap.querySelector('a').href = tab.dataset.href;
-  win.classList.add('is-out');
-  setTimeout(() => { showFill(tab); win.classList.remove('is-out'); }, reduce ? 0 : 150);
-};
-showFill(showTabs[0]);
-showTabs.forEach((t) => t.addEventListener('click', () => showSelect(t)));
-stage.previousElementSibling.querySelector('[role="tablist"]').addEventListener('keydown', (e) => {
-  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-  if (!step) return;
-  e.preventDefault();
-  const i = showTabs.indexOf(document.activeElement);
-  const next = showTabs[(i + step + showTabs.length) % showTabs.length];
-  next.focus();
-  next.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  showSelect(next);
-});
-
-// Live thing: how many sales pay back the Rp49.000 licence.
-const PRICE = 49000;
-const salesToPayBack = (komisi) => (komisi > 0 ? Math.ceil(PRICE / komisi) : null);
-// "2.500,50" is 2500 rupiah: drop the decimals, keep the digits.
-const rupiah = (text) => parseInt(text.split(',')[0].replace(/\D/g, ''), 10) || 0;
-console.assert(rupiah('5.000') === 5000 && rupiah('2.500,50') === 2500 && rupiah('abc') === 0 && rupiah('-5000') === 5000, 'rupiah');
-console.assert(salesToPayBack(5000) === 10 && salesToPayBack(49000) === 1 && salesToPayBack(7000) === 7 && salesToPayBack(0) === null, 'payback calc');
-const komisi = document.getElementById('komisi');
-const lunas = document.getElementById('lunas');
-komisi.addEventListener('input', () => {
-  const n = rupiah(komisi.value);
-  const sales = salesToPayBack(n);
-  komisi.value = n ? n.toLocaleString('id-ID') : '';
-  komisi.style.width = `${Math.max(5, komisi.value.length) + 0.6}ch`;
-  lunas.textContent = sales === null ? '… penjualan' : sales === 1 ? 'satu penjualan' : `${sales.toLocaleString('id-ID')} penjualan`;
-  lunas.classList.remove('bump'); void lunas.offsetWidth; lunas.classList.add('bump');
+  mq.classList.add('is-on');
 });
 
 // FAQ: one answer open at a time.
@@ -185,7 +119,7 @@ const setOs = (v) => {
   document.getElementById('os-label').textContent = label[v];
   document.querySelector('#os-ico use').setAttribute('href', `#os-${v}`);
   osBtn.setAttribute('aria-label', `Sistem operasi: ${label[v]}`);
-  note.textContent = `Kamu akan mengunduh installer ${INSTALLERS[v].file} untuk ${label[v]}.`;
+  note.textContent = `You will download the ${INSTALLERS[v].file} installer for ${label[v]}.`;
 };
 const setActive = (i) => {
   active = (i + opts.length) % opts.length;
@@ -227,23 +161,23 @@ const dlForm = document.getElementById('dl-form');
 if (isPhone) {
   // CuanBro is a desktop app: a phone visitor takes the link to their laptop instead of an installer.
   document.getElementById('os-pick').hidden = true;
-  document.getElementById('dl-label').textContent = 'Kirim link ke laptopku';
-  note.textContent = 'CuanBro adalah aplikasi desktop. Buka link ini di laptop untuk mengunduh.';
+  document.getElementById('dl-label').textContent = 'Send the link to my laptop';
+  note.textContent = 'CuanBro is a desktop app. Open this link on your laptop to download it.';
   dlForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const url = location.origin + location.pathname;
     try {
       if (navigator.share) await navigator.share({ title: document.title, url });
-      else { await navigator.clipboard.writeText(url); note.textContent = 'Link tersalin. Kirim ke dirimu sendiri, lalu buka di laptop.'; }
+      else { await navigator.clipboard.writeText(url); note.textContent = 'Link copied. Send it to yourself, then open it on your laptop.'; }
     } catch (err) {
-      if (err.name !== 'AbortError') note.textContent = `Salin link ini lalu buka di laptop: ${url}`;
+      if (err.name !== 'AbortError') note.textContent = `Copy this link and open it on your laptop: ${url}`;
     }
   });
 } else {
   setOs(/Mac/i.test(ua) ? 'mac' : /Linux|X11/i.test(ua) ? 'linux' : 'windows');
   dlForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    note.textContent = `Unduhan ${label[osValue]} dimulai. Buka file ${INSTALLERS[osValue].file} untuk memasang CuanBro.`;
+    note.textContent = `The ${label[osValue]} download has started. Open the ${INSTALLERS[osValue].file} file to install CuanBro.`;
     location.href = INSTALLERS[osValue].url;
   });
 }
