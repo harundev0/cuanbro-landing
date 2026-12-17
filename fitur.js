@@ -79,3 +79,14 @@ document.querySelectorAll('.phone-screen[data-src]').forEach((el) => {
   v.src = el.dataset.src;
 });
 document.querySelectorAll('.phone-screen.is-real video').forEach((v) => player?.observe(v));
+
+// DNA Product Lock switch (Video UGC page only).
+const lock = document.getElementById('lock');
+lock?.querySelector('#lock-switch').addEventListener('click', (e) => {
+  const sw = e.currentTarget;
+  const on = sw.getAttribute('aria-checked') !== 'true';
+  sw.setAttribute('aria-checked', String(on));
+  lock.dataset.locked = String(on);
+  document.getElementById('lock-word').textContent = on ? 'tetap sama' : 'berubah-ubah';
+  document.getElementById('lock-value').textContent = on ? 'Terkunci. Coba matikan.' : 'Tidak terkunci. Produk bisa berubah.';
+});

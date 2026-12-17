@@ -45,41 +45,70 @@ const onScrollNav = () => nav.classList.toggle('is-scrolled', scrollY > 8);
 addEventListener('scroll', onScrollNav, { passive: true });
 onScrollNav();
 
-// Hero fragment: the search filters the product cards, like in the app.
-const q = document.getElementById('app-q');
-const cards = [...document.querySelectorAll('#ap-ugc .app-card')];
-q.addEventListener('input', () => {
-  const term = q.value.trim().toLowerCase();
-  let shown = 0;
-  cards.forEach((c) => { const hit = c.dataset.name.includes(term); c.hidden = !hit; shown += hit; });
-  document.getElementById('app-count').textContent = `${shown} Video UGC`;
-  document.querySelector('.app-empty').hidden = shown > 0;
+// Hero video: a looping tour of every module's real screens. The window title follows the module on screen; the
+// video only plays while visible, and stays on its first frame for reduced motion.
+const heroVid = document.querySelector('.hero-video');
+const heroTitle = heroVid.closest('.show-win').querySelector('.show-win-bar b');
+const chapters = heroVid.dataset.chapters.split('|').map((c) => c.split(/:(.*)/s)).map(([t, n]) => [Number(t), n]);
+heroVid.addEventListener('timeupdate', () => {
+  const name = chapters.findLast(([t]) => t <= heroVid.currentTime)[1];
+  if (heroTitle.textContent !== name) heroTitle.textContent = name;
 });
+if (reduce) heroVid.removeAttribute('autoplay');
+new IntersectionObserver(([e]) => { if (!reduce) { if (e.isIntersecting) heroVid.play().catch(() => {}); else heroVid.pause(); } }).observe(heroVid);
 
-// Hero app mock: each sidebar menu opens its own page, like in the app.
-const appLinks = [...document.querySelectorAll('button.app-link')];
-appLinks.forEach((btn) => btn.addEventListener('click', () => {
-  appLinks.forEach((l) => {
-    const on = l === btn;
-    l.classList.toggle('is-on', on);
-    if (on) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current');
-    document.getElementById(l.getAttribute('aria-controls')).hidden = !on;
-  });
-  btn.closest('.app').classList.add('was-used');
-}));
-
-// Showcase: each menu tab puts its demo on the stage, or a placeholder when it has no data-src yet.
-// The clip plays only while the stage is on screen, and never for reduced motion (then it gets controls).
+// Module tour: each tab shows its module's real screenshot (data-shot) in the window.
 const stage = document.getElementById('show-stage');
 const showTabs = [...document.querySelectorAll('.show-tab')];
-const phone = stage.querySelector('.show-phone');
-const showV = phone.querySelector('video');
-const showPh = phone.querySelector('.show-ph');
+const win = stage.querySelector('.show-win');
+const winBody = win.querySelector('.show-win-body');
+const shot = win.querySelector('.show-shot');
 const showCap = stage.querySelector('.show-cap');
-let stageSeen = false;
-if (reduce) showV.controls = true;
-const stickers = [...stage.querySelectorAll('.show-stick > span')];
-const showIn = () => { phone.classList.remove('is-out'); stage.classList.remove('is-swap'); if (stageSeen && !reduce && !showV.hidden) showV.play().catch(() => {}); };
+// Tabs with data-shots play several real screens in turn. The fill animation of the active step is the timer:
+// when it ends the next screen shows, so hover (or reduced motion, which drops the animation) holds the screen.
+const reel = winBody.querySelector('.show-reel');
+const reelImgs = reel.querySelector('.show-reel-imgs');
+const reelSegs = reel.querySelector('.show-segs');
+const reelGo = (i) => {
+  [...reelImgs.children].forEach((im, k) => im.classList.toggle('is-on', k === i));
+  [...reelSegs.children].forEach((s, k) => {
+    s.classList.toggle('is-on', k === i);
+    s.classList.toggle('is-done', k < i);
+    s.toggleAttribute('aria-current', k === i);
+  });
+  reel.querySelector('.show-step-name').textContent = reelSegs.children[i].getAttribute('aria-label');
+};
+const reelIndex = (el) => [...reelSegs.children].indexOf(el.closest('button'));
+reelSegs.addEventListener('animationend', (e) => reelGo((reelIndex(e.target) + 1) % reelSegs.children.length));
+reelSegs.addEventListener('click', (e) => { if (e.target.closest('button')) reelGo(reelIndex(e.target)); });
+new IntersectionObserver(([e]) => reel.classList.toggle('is-idle', !e.isIntersecting), { threshold: 0.4 }).observe(winBody);
+let showSeq = 0;
+const showFill = (tab) => {
+  const d = tab.dataset;
+  const name = tab.querySelector('b').textContent;
+  win.querySelector('.show-win-bar b').textContent = name;
+  // a late answer from an earlier tab must not land on this one
+  const seq = ++showSeq;
+  reel.hidden = !d.shots;
+  if (d.shots) {
+    const steps = d.steps.split('|');
+    reelImgs.replaceChildren(...d.shots.split('|').map((src, k) => Object.assign(new Image(), { src, alt: `${name}: ${steps[k]}`, decoding: 'async' })));
+    reelSegs.replaceChildren(...steps.map((s) => Object.assign(document.createElement('button'), { type: 'button', innerHTML: '<i></i>', ariaLabel: s })));
+    reelGo(0);
+    shot.hidden = true;
+    return;
+  }
+  reelImgs.replaceChildren();
+  reelSegs.replaceChildren();
+  const img = new Image();
+  img.onload = () => {
+    if (seq !== showSeq) return;
+    shot.src = img.src;
+    shot.alt = `Tampilan modul ${name} di aplikasi CuanBro`;
+    shot.hidden = false;
+  };
+  img.src = d.shot;
+};
 const showSelect = (tab) => {
   if (tab.getAttribute('aria-selected') === 'true') return;
   showTabs.forEach((t) => {
@@ -88,37 +117,15 @@ const showSelect = (tab) => {
     t.tabIndex = on ? 0 : -1;
   });
   stage.setAttribute('aria-labelledby', tab.id);
-  const d = tab.dataset;
-  // the stage takes the menu's colours; stickers name what this menu delivers
   stage.style.setProperty('--tint', tab.style.getPropertyValue('--tint'));
   stage.style.setProperty('--tone', tab.style.getPropertyValue('--tone'));
-  stage.classList.add('is-swap');
-  showCap.querySelector('b').textContent = d.title || d.sub;
-  showCap.querySelector('small').textContent = d.meta || `${d.name} · contoh menyusul`;
-  const link = showCap.querySelector('a');
-  link.href = d.href;
-  link.firstChild.textContent = d.src ? 'Cara membuatnya' : 'Lihat fiturnya';
-  phone.classList.add('is-out');
-  setTimeout(() => {
-    showV.pause();
-    d.chips.split('|').forEach((c, i) => { stickers[i].textContent = c; });
-    showV.hidden = !d.src;
-    showPh.hidden = !!d.src;
-    if (d.src) {
-      showV.setAttribute('aria-label', `Contoh hasil ${d.name}: ${d.title}`);
-      showV.addEventListener('loadeddata', showIn, { once: true });
-      showV.addEventListener('error', showIn, { once: true }); // never leave the phone blurred out
-      showV.src = d.src;
-    } else {
-      showPh.querySelector('use').setAttribute('href', `#${d.ico}`);
-      showPh.querySelector('b').textContent = d.name;
-      showPh.querySelector('small').textContent = d.sub;
-      showV.removeAttribute('src');
-      showV.load();
-      showIn();
-    }
-  }, reduce ? 0 : 150);
+  showCap.querySelector('b').textContent = tab.querySelector('b').textContent;
+  showCap.querySelector('small').textContent = tab.dataset.sub;
+  showCap.querySelector('a').href = tab.dataset.href;
+  win.classList.add('is-out');
+  setTimeout(() => { showFill(tab); win.classList.remove('is-out'); }, reduce ? 0 : 150);
 };
+showFill(showTabs[0]);
 showTabs.forEach((t) => t.addEventListener('click', () => showSelect(t)));
 stage.previousElementSibling.querySelector('[role="tablist"]').addEventListener('keydown', (e) => {
   const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
@@ -130,64 +137,6 @@ stage.previousElementSibling.querySelector('[role="tablist"]').addEventListener(
   next.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   showSelect(next);
 });
-new IntersectionObserver(([e]) => {
-  stageSeen = e.isIntersecting;
-  if (stageSeen && !reduce && !showV.hidden) showV.play().catch(() => {}); else showV.pause();
-}, { threshold: 0.4 }).observe(stage);
-
-// DNA Product Lock switch.
-const lock = document.getElementById('lock');
-const lockSw = document.getElementById('lock-switch');
-lockSw.addEventListener('click', () => {
-  const on = lockSw.getAttribute('aria-checked') !== 'true';
-  lockSw.setAttribute('aria-checked', String(on));
-  lock.dataset.locked = String(on);
-  document.getElementById('lock-word').textContent = on ? 'tetap sama' : 'berubah-ubah';
-  document.getElementById('lock-value').textContent = on ? 'Terkunci. Coba matikan.' : 'Tidak terkunci. Produk bisa berubah.';
-});
-
-// Reel: the real clip plays scene by scene; scenes, segments and caption follow it.
-const reel = document.getElementById('reel');
-const v = document.getElementById('reel-v');
-const scenes = [...reel.querySelectorAll('.scene')];
-const segs = [...reel.querySelectorAll('.reel-segs b')];
-const cap = document.getElementById('reel-cap');
-const playBtn = document.getElementById('reel-play');
-const starts = scenes.map((s) => parseFloat(s.dataset.t));
-const sceneAt = (t) => starts.reduce((idx, st, i) => (t >= st ? i : idx), 0);
-console.assert(sceneAt(0) === 0 && sceneAt(2.6) === 1 && sceneAt(7.5) === 3 && sceneAt(9.9) === 3, 'sceneAt');
-let current = -1;
-const paint = () => {
-  const t = v.currentTime;
-  const dur = v.duration || 10;
-  const i = sceneAt(t);
-  segs.forEach((b, k) => {
-    const end = starts[k + 1] ?? dur;
-    b.style.setProperty('--p', k < i ? 1 : k > i ? 0 : Math.min(1, (t - starts[k]) / (end - starts[k])));
-  });
-  if (i !== current) {
-    current = i;
-    scenes.forEach((s, k) => s.classList.toggle('is-on', k === i));
-    cap.textContent = scenes[i].dataset.cap;
-    cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap');
-  }
-};
-const loop = () => { paint(); if (!v.paused) requestAnimationFrame(loop); };
-v.addEventListener('play', () => { reel.classList.add('is-playing'); playBtn.setAttribute('aria-label', 'Jeda video'); requestAnimationFrame(loop); });
-v.addEventListener('pause', () => { reel.classList.remove('is-playing'); playBtn.setAttribute('aria-label', 'Putar video'); paint(); });
-v.addEventListener('seeked', paint);
-playBtn.addEventListener('click', () => (v.paused ? v.play() : v.pause()));
-const stacked = matchMedia('(max-width: 720px)');
-scenes.forEach((s) => s.addEventListener('click', () => {
-  v.currentTime = parseFloat(s.dataset.t) + 0.05;
-  if (v.paused) v.play();
-  // On a phone the video sits above the scene list: bring it back so the jump is seen.
-  if (stacked.matches) v.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
-}));
-// Autoplay only while on screen, and never for reduced motion.
-if (!reduce) {
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.4 }).observe(reel);
-}
 
 // Live thing: how many sales pay back the Rp49.000 licence.
 const PRICE = 49000;
