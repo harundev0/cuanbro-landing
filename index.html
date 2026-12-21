@@ -106,21 +106,21 @@
     <div class="stage shutter">
       <div class="stage-inner">
         <div class="hero-tour">
-          <!-- Only the main modules get a tab; the video plays their chapters (data-start/data-end, seconds) in turn. -->
+          <!-- Only the main modules get a tab; each tab has its own short video (data-src), played one after another. -->
           <div class="hero-tabs" aria-label="Main modules">
-            <button class="hero-tab" type="button" aria-pressed="true" data-start="0" data-end="3">Characters<i aria-hidden="true"></i></button>
-            <button class="hero-tab" type="button" aria-pressed="false" data-start="3" data-end="24">Video UGC<i aria-hidden="true"></i></button>
-            <button class="hero-tab" type="button" aria-pressed="false" data-start="24" data-end="30">Motion Control<i aria-hidden="true"></i></button>
-            <button class="hero-tab" type="button" aria-pressed="false" data-start="34" data-end="42">Video Clipper<i aria-hidden="true"></i></button>
-            <button class="hero-tab" type="button" aria-pressed="false" data-start="42" data-end="56">Stickyman 3D<i aria-hidden="true"></i></button>
-            <button class="hero-tab" type="button" aria-pressed="false" data-start="56" data-end="71">Stickyman 2D<i aria-hidden="true"></i></button>
-            <button class="hero-tab" type="button" aria-pressed="false" data-start="72" data-end="81">Drama<i aria-hidden="true"></i></button>
-            <button class="hero-tab" type="button" aria-pressed="false" data-start="81" data-end="95">Page Builder<i aria-hidden="true"></i></button>
+            <button class="hero-tab" type="button" aria-pressed="true" data-src="assets/tour/characters.mp4">Characters<i aria-hidden="true"></i></button>
+            <button class="hero-tab" type="button" aria-pressed="false" data-src="assets/tour/video-ugc.mp4">Video UGC<i aria-hidden="true"></i></button>
+            <button class="hero-tab" type="button" aria-pressed="false" data-src="assets/tour/motion-control.mp4">Motion Control<i aria-hidden="true"></i></button>
+            <button class="hero-tab" type="button" aria-pressed="false" data-src="assets/tour/video-clipper.mp4">Video Clipper<i aria-hidden="true"></i></button>
+            <button class="hero-tab" type="button" aria-pressed="false" data-src="assets/tour/stickyman-3d.mp4">Stickyman 3D<i aria-hidden="true"></i></button>
+            <button class="hero-tab" type="button" aria-pressed="false" data-src="assets/tour/stickyman-2d.mp4">Stickyman 2D<i aria-hidden="true"></i></button>
+            <button class="hero-tab" type="button" aria-pressed="false" data-src="assets/tour/drama.mp4">Drama<i aria-hidden="true"></i></button>
+            <button class="hero-tab" type="button" aria-pressed="false" data-src="assets/tour/page-builder.mp4">Page Builder<i aria-hidden="true"></i></button>
           </div>
           <div class="show-win hero-win">
             <div class="show-win-bar" aria-hidden="true"><i></i><i></i><i></i><span>CuanBro <b>Characters</b></span></div>
             <div class="show-win-body">
-              <video class="hero-video" src="assets/hero-tour.mp4" poster="assets/fitur/karakter-tour-1.jpg" autoplay muted playsinline preload="auto" aria-label="CuanBro app tour: real screens of the main modules"></video>
+              <video class="hero-video" src="assets/tour/characters.mp4" poster="assets/fitur/karakter-tour-1.jpg" autoplay muted playsinline preload="auto" aria-label="CuanBro app tour: real screens of the main modules"></video>
             </div>
           </div>
         </div>

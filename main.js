@@ -45,35 +45,27 @@ const onScrollNav = () => nav.classList.toggle('is-scrolled', scrollY > 8);
 addEventListener('scroll', onScrollNav, { passive: true });
 onScrollNav();
 
-// Hero video: the tour plays only the chapters of the tabbed main modules, one after another, and loops. A tab
-// jumps to its chapter; the active tab fills as its chapter plays. Plays only while visible, holds still for reduced motion.
+// Hero video: each tabbed main module has its own short video; they play one after another and loop. A tab
+// loads its video; the active tab fills as it plays. Plays only while visible, holds still for reduced motion.
 const heroVid = document.querySelector('.hero-video');
 const heroTitle = heroVid.closest('.show-win').querySelector('.show-win-bar b');
 const heroTabs = [...document.querySelectorAll('.hero-tab')];
 let heroOn = heroTabs[0];
-const heroPick = (tab, seek) => {
+const heroPick = (tab) => {
   heroOn = tab;
   heroTabs.forEach((t) => { t.setAttribute('aria-pressed', String(t === tab)); t.style.setProperty('--p', 0); });
   heroTitle.textContent = tab.textContent.trim();
   // on phones the tab row scrolls sideways: keep the active tab in view (scrollIntoView would move the page too)
   const row = tab.parentElement;
   row.scrollTo({ left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
-  if (seek) heroVid.currentTime = Number(tab.dataset.start);
+  heroVid.src = tab.dataset.src;
+  if (!reduce) heroVid.play().catch(() => {});
 };
 heroVid.addEventListener('timeupdate', () => {
-  const start = Number(heroOn.dataset.start);
-  const end = Number(heroOn.dataset.end);
-  const t = heroVid.currentTime;
-  if (t < end) { heroOn.style.setProperty('--p', Math.max(0, (t - start) / (end - start))); return; }
-  const next = heroTabs[(heroTabs.indexOf(heroOn) + 1) % heroTabs.length];
-  // back-to-back chapters just keep playing; a gap (or the loop back to the start) needs a jump
-  heroPick(next, Number(next.dataset.start) !== end);
+  if (heroVid.duration) heroOn.style.setProperty('--p', heroVid.currentTime / heroVid.duration);
 });
-heroVid.addEventListener('ended', () => heroPick(heroTabs[0], true));
-heroTabs.forEach((t) => t.addEventListener('click', () => {
-  heroPick(t, true);
-  if (!reduce) heroVid.play().catch(() => {});
-}));
+heroVid.addEventListener('ended', () => heroPick(heroTabs[(heroTabs.indexOf(heroOn) + 1) % heroTabs.length]));
+heroTabs.forEach((t) => t.addEventListener('click', () => heroPick(t)));
 if (reduce) heroVid.removeAttribute('autoplay');
 new IntersectionObserver(([e]) => { if (!reduce) { if (e.isIntersecting) heroVid.play().catch(() => {}); else heroVid.pause(); } }).observe(heroVid);
 
