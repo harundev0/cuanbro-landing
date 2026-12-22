@@ -506,6 +506,9 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015
 }
 /* the thumb is one whole element of the app (never sliced), shown entire on a soft panel whatever its shape */
 .mod-shot { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 16px; background: color-mix(in srgb, var(--ink) 5%, var(--card)); }
+/* modules without a screenshot yet show their icon */
+.mod-shot-ic { display: grid; place-items: center; color: var(--accent); }
+.mod-shot-ic svg { width: 56px; height: 56px; }
 /* absolute, so a tall thumb cannot stretch the 4:3 frame */
 .mod-shot img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; filter: drop-shadow(0 6px 12px rgba(11, 16, 48, 0.18)); transition: transform 420ms var(--ease); }
 .mod b { display: block; margin-top: var(--s-5); font-size: 17px; font-weight: 600; line-height: 1.3; }
@@ -637,28 +640,41 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015
 .fp-hero-head { display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--s-10); align-items: end; }
 .fp-hero h1 { font-size: clamp(44px, 6.4vw, 92px); line-height: 0.98; }
 .fp-hero-head p { max-width: 44ch; padding-bottom: var(--s-2); font-size: 19px; color: var(--muted); }
+/* every module as a coloured tile, so the space beside the title shows what is inside */
+.fp-hero-side { display: flex; flex-direction: column; gap: var(--s-8); }
+.fmosaic { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--s-2); max-width: 520px; }
+.fmosaic a { display: grid; place-items: center; aspect-ratio: 1; border-radius: 16px; background: color-mix(in srgb, var(--g) 13%, var(--card)); color: var(--g); transition: background-color 160ms, color 160ms; }
+.fmosaic svg { width: 46%; height: 46%; }
+.fmosaic a:hover, .fmosaic a:focus-visible { background: var(--g); color: #fff; }
+.fmosaic a:focus-visible { outline: 3px solid var(--g); outline-offset: 2px; }
 
-.fmap { margin-top: var(--s-11); display: grid; grid-template-columns: 1fr 1.2fr 1fr; grid-template-areas: "aset video alat" "halaman video alat"; gap: var(--gap); }
-.fmap-col { display: flex; flex-direction: column; padding: var(--s-8) var(--s-7) var(--s-5); border-radius: var(--r-xl); --sub: var(--muted); --hi: var(--accent); }
-.fmap-aset, .fmap-halaman { background: var(--card); }
-.fmap-aset { grid-area: aset; } .fmap-halaman { grid-area: halaman; } .fmap-produksi { grid-area: video; } .fmap-tools { grid-area: alat; }
-.fmap-produksi { background: var(--navy); color: #fff; --sub: rgba(255, 255, 255, 0.72); --hi: var(--cyan); }
-.fmap-tools { background: var(--accent); color: #fff; --sub: rgba(255, 255, 255, 0.82); --hi: var(--cyan); }
-.fmap-group { font-size: 15px; font-weight: 600; letter-spacing: 0; line-height: 1.4; color: var(--hi); }
-.fmap-tools .fmap-group { color: #fff; }
-.fmap-note { margin-top: var(--s-1); font-size: 15px; color: var(--sub); }
-.fmap ul { margin-top: var(--s-5); }
-.fmap a { display: grid; grid-template-columns: 1fr auto; column-gap: var(--s-4); align-items: center; padding: var(--s-3) 0; text-decoration: none; }
-.fmap b { font-size: clamp(22px, 2vw, 28px); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; transition: color 160ms; }
-.fmap a span { grid-column: 1; margin-top: 2px; font-size: 15px; color: var(--sub); }
-.fmap a svg { grid-column: 2; grid-row: 1 / span 2; width: 22px; height: 22px; color: var(--hi); opacity: 0; transform: translateX(-8px); transition: opacity 200ms, transform 260ms var(--ease); }
-.fmap-tools a svg { color: #fff; }
+/* Feature map: group chips, then one calm card per group; each group keeps one hue for its icons */
+.g-aset { --g: #0891b2; } .g-video { --g: var(--accent); } .g-anim { --g: #7c3aed; } .g-halaman { --g: #059669; } .g-alat { --g: #ea580c; }
+[data-theme="dark"] .g-aset { --g: #22d3ee; } [data-theme="dark"] .g-anim { --g: #a78bfa; } [data-theme="dark"] .g-halaman { --g: #34d399; } [data-theme="dark"] .g-alat { --g: #fb923c; }
+.fjump { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-9); }
+.fjump a { display: inline-flex; align-items: center; gap: var(--s-2); padding: 10px 16px; border-radius: 999px; background: var(--card); color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: inset 0 0 0 1px transparent; transition: box-shadow 160ms; }
+.fjump a i { width: 8px; height: 8px; border-radius: 50%; background: var(--g); }
+.fjump a span { color: var(--muted); font-weight: 500; }
+.fjump a:hover { box-shadow: inset 0 0 0 1px var(--g); }
+.fmap { display: grid; gap: var(--gap); margin-top: var(--gap); }
+.fgroup { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: var(--s-8); padding: var(--s-8); border-radius: var(--r-xl); background: var(--card); scroll-margin-top: 96px; }
+.fgroup-n { font-size: 14px; font-weight: 700; color: var(--g); }
+.fgroup-head h2 { margin-top: var(--s-1); font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; letter-spacing: -0.02em; }
+.fgroup-head p { margin-top: var(--s-2); font-size: 16px; line-height: 1.5; color: var(--muted); }
+.fgroup-count { display: inline-block; margin-top: var(--s-4); padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--g) 12%, var(--card)); color: var(--g); font-size: 13px; font-weight: 600; }
+.fgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); align-content: start; }
+.fcard { display: flex; align-items: center; gap: var(--s-4); height: 100%; padding: var(--s-4); border-radius: var(--r-md); color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 160ms, background-color 160ms; }
+.fcard-ic { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: color-mix(in srgb, var(--g) 12%, var(--card)); color: var(--g); }
+.fcard-ic svg { width: 24px; height: 24px; }
+.fcard-tx { flex: 1; min-width: 0; }
+.fcard b { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.fcard small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.fcard-go { flex: none; width: 18px; height: 18px; color: var(--g); opacity: 0; transform: translateX(-6px); transition: opacity 160ms, transform 200ms var(--ease); }
 @media (hover: hover) and (pointer: fine) {
-  .fmap a:hover b { color: var(--hi); }
-  .fmap-tools a:hover b { color: #fff; }
-  .fmap a:hover svg { opacity: 1; transform: none; }
+  .fcard:hover { box-shadow: inset 0 0 0 1px var(--g); background: color-mix(in srgb, var(--g) 4%, var(--card)); }
+  .fcard:hover .fcard-go { opacity: 1; transform: none; }
 }
-.fmap a:focus-visible svg { opacity: 1; transform: none; }
+.fcard:focus-visible { outline: 3px solid var(--g); outline-offset: 2px; }
 
 /* Route: the five menus most people chain, drawn as a line that fills stop by stop */
 .route { margin-top: var(--gap); padding: var(--s-9) var(--s-9) var(--s-10); border-radius: var(--r-xl); background: var(--card); }
@@ -800,8 +816,9 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015
 
 @media (max-width: 1024px) {
   .fp-hero-head { grid-template-columns: 1fr; gap: var(--s-5); }
-  .fmap { grid-template-columns: 1fr; grid-template-areas: none; }
-  .fmap-col { grid-area: auto; }
+  .fp-hero-side { gap: var(--s-5); }
+  .fmosaic { order: 1; max-width: 420px; }
+  .fgroup { grid-template-columns: 1fr; gap: var(--s-6); }
   .feat-intro { grid-template-columns: 1fr; gap: var(--s-6); }
 }
 
@@ -809,8 +826,11 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015
   .fp-hero { padding: var(--s-8) 0; }
   .fp-hero-head p { font-size: 17px; }
   .fmap { margin-top: var(--s-8); }
-  .fmap-col { padding: var(--s-7) var(--s-6) var(--s-4); border-radius: var(--r-lg); }
-  .fmap a svg { display: none; } /* hover-only cue, nothing to hover on a phone */
+  .fjump { margin-top: var(--s-7); }
+  .fgroup { padding: var(--s-6) var(--s-4); border-radius: var(--r-lg); }
+  .fgroup-head { padding-inline: var(--s-2); }
+  .fgrid { grid-template-columns: 1fr; gap: var(--s-2); }
+  .fcard { padding: var(--s-3); }
   .route { padding: var(--s-7) var(--s-5) var(--s-7); border-radius: var(--r-lg); }
   .route-map { margin-top: var(--s-7); }
   .route-line { grid-template-columns: 1fr; gap: var(--s-7); }
@@ -1010,11 +1030,12 @@ body { overflow-x: clip; }
   transition: opacity 160ms var(--ease), transform 200ms var(--ease), visibility 0s 200ms;
 }
 .nav-dd.is-open .nav-dd-menu, html:not(.js) .nav-dd:focus-within .nav-dd-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
-.nav-dd-cols { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-areas: "aset video video alat" "halaman video video alat"; gap: var(--s-2); }
+.nav-dd-cols { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-areas: "aset video video alat" "halaman anim anim alat"; gap: var(--s-2); }
 /* groups follow the app sidebar; Pembuat Video is the big one, so it gets two columns */
 .nav-dd-aset { grid-area: aset; } .nav-dd-halaman { grid-area: halaman; } .nav-dd-alat { grid-area: alat; }
-.nav-dd-video { grid-area: video; display: grid; grid-template-columns: 1fr 1fr; align-content: start; }
-.nav-dd-video .nav-dd-group { grid-column: 1 / -1; }
+.nav-dd-video { grid-area: video; } .nav-dd-anim { grid-area: anim; }
+.nav-dd-video, .nav-dd-anim { display: grid; grid-template-columns: 1fr 1fr; align-content: start; }
+.nav-dd-video .nav-dd-group, .nav-dd-anim .nav-dd-group { grid-column: 1 / -1; }
 .nav-dd-group { padding: var(--s-2) var(--s-3); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .nav-dd-item { display: flex; align-items: center; gap: var(--s-3); padding: 10px var(--s-3); border-radius: var(--r-sm); color: var(--ink); text-decoration: none; transition: background-color 140ms; }
 .nav-dd-item b { display: block; font-size: 15px; font-weight: 600; }
@@ -1027,12 +1048,12 @@ body { overflow-x: clip; }
 .nav-dd-all { display: flex; align-items: center; justify-content: center; gap: var(--s-2); margin-top: var(--s-3); padding: 14px; border-radius: var(--r-sm); background: var(--soft); color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; transition: background-color 140ms, color 140ms; }
 .nav-dd-all svg { width: 16px; height: 16px; }
 .nav-dd-all:hover { background: var(--ink); color: var(--on-ink); }
-@media (max-width: 1024px) { .nav-dd-cols { grid-template-columns: 1fr 1fr; grid-template-areas: "video video" "aset alat" "halaman alat"; } }
+@media (max-width: 1024px) { .nav-dd-cols { grid-template-columns: 1fr 1fr; grid-template-areas: "video video" "anim anim" "aset alat" "halaman alat"; } }
 @media (max-width: 720px) {
   .nav-dd-menu { top: 100%; max-height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain; padding: var(--s-3); }
   .nav-dd-cols { grid-template-columns: 1fr; grid-template-areas: none; gap: 0; }
   .nav-dd-col { grid-area: auto; }
-  .nav-dd-video { grid-template-columns: 1fr; }
+  .nav-dd-video, .nav-dd-anim { grid-template-columns: 1fr; }
   .nav-dd-item { padding-block: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .nav-dd-menu, .nav-dd.is-open .nav-dd-menu { transform: translate(-50%, 0); } }
