@@ -67,6 +67,14 @@ const player = reduce ? null : new IntersectionObserver((entries) => {
   }
 }, { threshold: 0.5 });
 document.querySelectorAll('.ph-shot[data-src]').forEach((el) => {
+  if (el.dataset.src.endsWith('.mp4')) {
+    // a finished result video, shown whole on a dark stage
+    const v = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'metadata' });
+    v.setAttribute('aria-label', el.dataset.alt);
+    v.addEventListener('loadedmetadata', () => { el.replaceChildren(v); el.classList.add('is-real', 'is-video'); player?.observe(v); }, { once: true });
+    v.src = el.dataset.src;
+    return;
+  }
   const img = new Image();
   img.alt = el.dataset.alt;
   img.onload = () => { el.replaceChildren(img); el.classList.add('is-real'); };
