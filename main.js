@@ -66,6 +66,12 @@ heroVid.addEventListener('timeupdate', () => {
 });
 heroVid.addEventListener('ended', () => heroPick(heroTabs[(heroTabs.indexOf(heroOn) + 1) % heroTabs.length]));
 heroTabs.forEach((t) => t.addEventListener('click', () => heroPick(t)));
+// phones: the 16:9 tour is small in a portrait column, so offer full screen (iOS Safari only has webkitEnterFullscreen)
+document.querySelector('.hero-full').addEventListener('click', () => {
+  const go = heroVid.requestFullscreen ? heroVid.requestFullscreen() : Promise.resolve(heroVid.webkitEnterFullscreen?.());
+  go.then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
+  heroVid.play().catch(() => {});
+});
 if (reduce) heroVid.removeAttribute('autoplay');
 new IntersectionObserver(([e]) => { if (!reduce) { if (e.isIntersecting) heroVid.play().catch(() => {}); else heroVid.pause(); } }).observe(heroVid);
 
